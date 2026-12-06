@@ -106,4 +106,34 @@ object LabelUtils {
         
         editor.apply()
     }
+
+    /**
+     * Retorna todos os rótulos de filtro para um determinado tipo,
+     * aplicando as customizações salvas pelo usuário para as classes.
+     */
+    @JvmStatic
+    fun getFiltroLabels(context: Context, tipo: Int): Array<String> {
+        val arrayResId = when (tipo) {
+            0 -> R.array.FiltroDespesa
+            1 -> R.array.FiltroReceita
+            2 -> R.array.FiltroAplicacao
+            else -> return emptyArray()
+        }
+
+        val numClasses = when (tipo) {
+            0 -> context.resources.getStringArray(R.array.TipoDespesa).size
+            1 -> context.resources.getStringArray(R.array.TipoReceita).size
+            2 -> context.resources.getStringArray(R.array.TipoAplicacao).size
+            else -> 0
+        }
+
+        val filterLabels = context.resources.getStringArray(arrayResId)
+        return Array(filterLabels.size) { index ->
+            if (index < numClasses) {
+                getClasseLabel(context, tipo, index)
+            } else {
+                filterLabels[index]
+            }
+        }
+    }
 }

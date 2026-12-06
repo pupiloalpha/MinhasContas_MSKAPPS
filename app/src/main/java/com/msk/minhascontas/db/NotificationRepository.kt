@@ -23,14 +23,12 @@ class NotificationRepository private constructor(context: Context) {
     }
 
     /**
-     * Realiza a limpeza de notificações antigas no Room.
+     * Realiza a limpeza de notificações antigas no Room baseado em um intervalo de dias.
      */
-    suspend fun limparNotificacoesAntigas() = withContext(Dispatchers.IO) {
+    suspend fun limparNotificacoes(dias: Int) = withContext(Dispatchers.IO) {
         val agora = System.currentTimeMillis()
-        // Remove lidas com mais de 30 dias
-        appDatabase.notificationDao().deleteOldRead(agora - (30L * 24 * 60 * 60 * 1000))
-        // Remove não lidas com mais de 90 dias
-        appDatabase.notificationDao().deleteVeryOld(agora - (90L * 24 * 60 * 60 * 1000))
+        val timestamp = agora - (dias.toLong() * 24 * 60 * 60 * 1000)
+        appDatabase.notificationDao().deleteVeryOld(timestamp)
     }
 
     /**
@@ -63,11 +61,17 @@ class NotificationRepository private constructor(context: Context) {
 
     /**
      * Adiciona uma nova notificação no Room.
+     * @param idExterno Identificador único opcional para evitar duplicação por regra de negócio (independente se lida ou não).
      */
-    suspend fun addNotificacao(titulo: String, mensagem: String, tipo: String? = null) {
+    suspend fun addNotificacao(titulo: String, mensagem: String, tipo: String? = null, idExterno: String? = null) {
         withContext(Dispatchers.IO) {
-            val duplicada = appDatabase.notificationDao().findDuplicateToday(titulo, mensagem)
-            if (duplicada == null) {
+            val existente = if (tipo != null) {
+                appDatabase.notificationDao().findUnreadByTypeAndId(tipo, idExterno)
+            } else {
+                appDatabase.notificationDao().findDuplicateToday(titulo, mensagem)
+            }
+            
+            if (existente == null) {
                 appDatabase.notificationDao().insert(Notificacao(titulo = titulo, mensagem = mensagem, tipo = tipo))
             }
         }

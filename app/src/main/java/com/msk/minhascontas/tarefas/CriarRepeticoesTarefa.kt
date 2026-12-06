@@ -28,7 +28,7 @@ class CriarRepeticoesTarefa(// Dados de ENTRADA para a tarefa
         ) // Nova string
     }
 
-    override fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
+    override suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
         // Need to handle the nullable context here.
         if (context == null) return false
 

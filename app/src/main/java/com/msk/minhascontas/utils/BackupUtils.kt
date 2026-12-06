@@ -65,10 +65,13 @@ object BackupUtils {
             
             for (dbName in dbsToRestore) {
                 // Remove todos os arquivos do banco de dados existente
-                val dbPath = context.getDatabasePath(dbName).path
-                File(dbPath).delete()
-                File("$dbPath-wal").delete()
-                File("$dbPath-shm").delete()
+                val dbFile = context.getDatabasePath(dbName)
+                val walFile = File(dbFile.path + "-wal")
+                val shmFile = File(dbFile.path + "-shm")
+                
+                if (dbFile.exists()) dbFile.delete()
+                if (walFile.exists()) walFile.delete()
+                if (shmFile.exists()) shmFile.delete()
                 
                 // Restaura apenas os arquivos que existirem no backup
                 val dbFiles = listOf(dbName, "$dbName-wal", "$dbName-shm")

@@ -6,6 +6,8 @@ import android.util.Log
 import androidx.lifecycle.LiveData
 import androidx.sqlite.db.SimpleSQLiteQuery
 import com.msk.minhascontas.R
+import com.msk.minhascontas.features.planos.MetaFinanceira
+import com.msk.minhascontas.features.planos.MetasRepository
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -70,18 +72,24 @@ class ContasRepository private constructor(context: Context) {
     }
 
     suspend fun getContas(filter: ContaFilter?, order: String?): List<Conta> {
-        val whereClause = filter?.buildWhereClause() ?: ""
-        val whereArgs = filter?.buildWhereArgs() ?: emptyArray<String>()
-        val orderByClean = if (!order.isNullOrBlank()) " ORDER BY $order" else ""
+        return try {
+            val whereClause = filter?.buildWhereClause() ?: ""
+            val whereArgs = filter?.buildWhereArgs() ?: emptyArray<String>()
+            val sanitizedOrder = sanitizeOrder(order)
+            val orderByClean = if (sanitizedOrder.isNotBlank()) " ORDER BY $sanitizedOrder" else ""
+            val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME}" +
+                    (if (whereClause.isNotBlank()) " WHERE $whereClause" else "") +
+                    orderByClean
 
-        val queryStr = StringBuilder("SELECT * FROM ").append(ContasContract.Colunas.TABELA_NOME)
-        if (whereClause.isNotBlank()) {
-            queryStr.append(" WHERE ").append(whereClause)
+            val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, whereArgs)
+            appDatabase.contaDao().getContasFilteredSync(query)
+        } catch (e: android.database.sqlite.SQLiteException) {
+            Log.e("ContasRepository", "SQLiteException in getContas: ${e.message}", e)
+            emptyList()
+        } catch (e: Exception) {
+            Log.e("ContasRepository", "Exception in getContas: ${e.message}", e)
+            emptyList()
         }
-        queryStr.append(orderByClean)
-
-        val query = SimpleSQLiteQuery(queryStr.toString(), whereArgs)
-        return appDatabase.contaDao().getContasFilteredSync(query)
     }
 
     fun getContasCursor(filter: ContaFilter?, order: String?): Cursor? {
@@ -89,19 +97,27 @@ class ContasRepository private constructor(context: Context) {
     }
 
     suspend fun getContasDoMes(mes: Int, ano: Int, tipo: Int, filtro: ContaFilter?): List<Conta> {
-        val f = filtro ?: ContaFilter()
-        f.setMes(mes).setAno(ano)
-        if (tipo != -1) f.setTipo(tipo)
+        return try {
+            val f = filtro ?: ContaFilter()
+            f.setMes(mes).setAno(ano)
+            if (tipo != -1) f.setTipo(tipo)
 
-        val whereClause = f.buildWhereClause()
-        val whereArgs = f.buildWhereArgs()
-        val orderBy = "${ContasContract.Colunas.COLUNA_DIA_DATA_CONTA} ASC, ${ContasContract.Colunas.COLUNA_VALOR_CONTA} DESC"
-        val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME}" +
-                (if (whereClause.isNotBlank()) " WHERE $whereClause" else "") +
-                " ORDER BY $orderBy"
+            val whereClause = f.buildWhereClause()
+            val whereArgs = f.buildWhereArgs()
+            val orderBy = " ORDER BY ${ContasContract.Colunas.COLUNA_DIA_DATA_CONTA} ASC, ${ContasContract.Colunas.COLUNA_VALOR_CONTA} DESC"
+            val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME}" +
+                    (if (whereClause.isNotBlank()) " WHERE $whereClause" else "") +
+                    orderBy
 
-        val query = SimpleSQLiteQuery(queryStr, whereArgs)
-        return appDatabase.contaDao().getContasFilteredSync(query)
+            val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, whereArgs)
+            appDatabase.contaDao().getContasFilteredSync(query)
+        } catch (e: android.database.sqlite.SQLiteException) {
+            Log.e("ContasRepository", "SQLiteException in getContasDoMes: ${e.message}", e)
+            emptyList()
+        } catch (e: Exception) {
+            Log.e("ContasRepository", "Exception in getContasDoMes: ${e.message}", e)
+            emptyList()
+        }
     }
 
     suspend fun somaValoresPorFiltro(ano: Int, mes: Int, tipo: Int, classe: Int, categoria: Int, status: String?, diaFim: Int = -1): Double {
@@ -118,23 +134,31 @@ class ContasRepository private constructor(context: Context) {
     }
 
     suspend fun calcularTotalMensal(mes: Int, ano: Int, tipo: Int, filtro: ContaFilter?): Double {
-        val f = filtro ?: ContaFilter()
-        f.setMes(mes).setAno(ano).setTipo(tipo)
+        return try {
+            val f = filtro ?: ContaFilter()
+            f.setMes(mes).setAno(ano).setTipo(tipo)
 
-        val whereClause = f.buildWhereClause()
-        val whereArgs = f.buildWhereArgs()
+            val whereClause = f.buildWhereClause()
+            val whereArgs = f.buildWhereArgs()
 
-        val queryStr = StringBuilder("SELECT SUM(")
-            .append(ContasContract.Colunas.COLUNA_VALOR_CONTA)
-            .append(") FROM ")
-            .append(ContasContract.Colunas.TABELA_NOME)
+            val queryStr = StringBuilder("SELECT SUM(")
+                .append(ContasContract.Colunas.COLUNA_VALOR_CONTA)
+                .append(") FROM ")
+                .append(ContasContract.Colunas.TABELA_NOME)
 
-        if (whereClause.isNotBlank()) {
-            queryStr.append(" WHERE ").append(whereClause)
+            if (whereClause.isNotBlank()) {
+                queryStr.append(" WHERE ").append(whereClause)
+            }
+
+            val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr.toString()) else SimpleSQLiteQuery(queryStr.toString(), whereArgs)
+            appDatabase.contaDao().getSumFilteredSync(query) ?: 0.0
+        } catch (e: android.database.sqlite.SQLiteException) {
+            Log.e("ContasRepository", "SQLiteException in calcularTotalMensal: ${e.message}", e)
+            0.0
+        } catch (e: Exception) {
+            Log.e("ContasRepository", "Exception in calcularTotalMensal: ${e.message}", e)
+            0.0
         }
-
-        val query = SimpleSQLiteQuery(queryStr.toString(), whereArgs)
-        return appDatabase.contaDao().getSumFilteredSync(query) ?: 0.0
     }
 
     fun calcularTotalFlow(mes: Int, ano: Int, tipo: Int, filtro: ContaFilter?): Flow<Double> {
@@ -147,7 +171,7 @@ class ContasRepository private constructor(context: Context) {
         val queryStr = "SELECT SUM(${ContasContract.Colunas.COLUNA_VALOR_CONTA}) FROM ${ContasContract.Colunas.TABELA_NOME}" +
                 (if (whereClause.isNotBlank()) " WHERE $whereClause" else "")
 
-        val query = SimpleSQLiteQuery(queryStr, whereArgs)
+        val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, whereArgs)
         return appDatabase.contaDao().getSumFiltered(query).map { it ?: 0.0 }
     }
 
@@ -299,12 +323,13 @@ class ContasRepository private constructor(context: Context) {
     fun getContasFlow(filter: ContaFilter?, order: String?): Flow<List<Conta>> {
         val whereClause = filter?.buildWhereClause() ?: ""
         val whereArgs = filter?.buildWhereArgs() ?: emptyArray<String>()
-        val orderBy = if (order.isNullOrBlank()) "" else " ORDER BY $order"
+        val sanitizedOrder = sanitizeOrder(order)
+        val orderBy = if (sanitizedOrder.isNotBlank()) " ORDER BY $sanitizedOrder" else ""
         val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME}" +
                 (if (whereClause.isNotBlank()) " WHERE $whereClause" else "") +
                 orderBy
 
-        val query = SimpleSQLiteQuery(queryStr, whereArgs)
+        val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, whereArgs)
         return appDatabase.contaDao().getContasFiltered(query)
     }
 
@@ -505,24 +530,31 @@ class ContasRepository private constructor(context: Context) {
 
     suspend fun atualizarContasRecorrentes(contaBase: Conta, tipoAtualizacao: TipoAtualizacao) {
         withContext(Dispatchers.IO) {
-            if (tipoAtualizacao == TipoAtualizacao.SOMENTE_ESTA) {
-                atualizarConta(contaBase)
-                return@withContext
+            try {
+                if (tipoAtualizacao == TipoAtualizacao.SOMENTE_ESTA) {
+                    atualizarConta(contaBase)
+                    return@withContext
+                }
+
+                val filter = ContaFilter().setCodigoConta(contaBase.codigo)
+                if (tipoAtualizacao == TipoAtualizacao.DESTA_EM_DIANTE) {
+                    filter.setNrRepeticaoMin(contaBase.nRepete)
+                }
+
+                val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME} WHERE ${filter.buildWhereClause()} ORDER BY ${ContasContract.Colunas.COLUNA_NR_REPETICAO_CONTA} ASC"
+                val whereArgs = filter.buildWhereArgs()
+                val query = if (whereArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, whereArgs)
+                val seriesParaAtualizar = appDatabase.contaDao().getContasFilteredSync(query)
+
+                if (seriesParaAtualizar.isEmpty()) return@withContext
+
+                val atualizadas = recurrenceManager.calculateUpdates(seriesParaAtualizar, contaBase, tipoAtualizacao)
+                appDatabase.contaDao().insertAll(atualizadas)
+            } catch (e: android.database.sqlite.SQLiteException) {
+                Log.e("ContasRepository", "SQLiteException in atualizarContasRecorrentes: ${e.message}", e)
+            } catch (e: Exception) {
+                Log.e("ContasRepository", "Exception in atualizarContasRecorrentes: ${e.message}", e)
             }
-
-            val filter = ContaFilter().setCodigoConta(contaBase.codigo)
-            if (tipoAtualizacao == TipoAtualizacao.DESTA_EM_DIANTE) {
-                filter.setNrRepeticaoMin(contaBase.nRepete)
-            }
-
-            val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME} WHERE ${filter.buildWhereClause()} ORDER BY ${ContasContract.Colunas.COLUNA_NR_REPETICAO_CONTA} ASC"
-            val query = SimpleSQLiteQuery(queryStr, filter.buildWhereArgs())
-            val seriesParaAtualizar = appDatabase.contaDao().getContasFilteredSync(query)
-
-            if (seriesParaAtualizar.isEmpty()) return@withContext
-
-            val atualizadas = recurrenceManager.calculateUpdates(seriesParaAtualizar, contaBase, tipoAtualizacao)
-            appDatabase.contaDao().insertAll(atualizadas)
         }
     }
 
@@ -544,7 +576,11 @@ class ContasRepository private constructor(context: Context) {
 
     suspend fun atualizarPagamentoContas(dia: Int, mes: Int, ano: Int): Int {
         return withContext(Dispatchers.IO) {
-            appDatabase.contaDao().updatePastDueToPaid(ano, mes, dia, ContasContract.STATUS_PAGO_RECEBIDO, ContasContract.STATUS_PENDENTE)
+            val rows = appDatabase.contaDao().updatePastDueToPaid(ano, mes, dia, ContasContract.STATUS_PAGO_RECEBIDO, ContasContract.STATUS_PENDENTE)
+            if (rows > 0) {
+                Log.d(TAG, "Atualização automática: $rows contas marcadas como pagas até $dia/$mes/$ano")
+            }
+            rows
         }
     }
 
@@ -586,7 +622,8 @@ class ContasRepository private constructor(context: Context) {
                         if (novoQt > 0) {
                             val filter = ContaFilter().setCodigoConta(codigo).setNrRepeticaoMax(novoQt)
                             val queryStr = "SELECT * FROM ${ContasContract.Colunas.TABELA_NOME} WHERE ${filter.buildWhereClause()}"
-                            val query = SimpleSQLiteQuery(queryStr, filter.buildWhereArgs())
+                            val delArgs = filter.buildWhereArgs()
+                            val query = if (delArgs.isEmpty()) SimpleSQLiteQuery(queryStr) else SimpleSQLiteQuery(queryStr, delArgs)
                             val restantes = appDatabase.contaDao().getContasFilteredSync(query)
                             restantes.forEach { it.qtRepete = novoQt }
                             appDatabase.contaDao().insertAll(restantes)
@@ -740,5 +777,41 @@ class ContasRepository private constructor(context: Context) {
     suspend fun atualizarProgressoRealMeta(meta: MetaFinanceira) {
         val totalRealizado = calcularProgressoRealDaMeta(meta)
         metasRepository.saveGoal(meta.copy(valorAtual = totalRealizado))
+    }
+
+    private fun sanitizeOrder(order: String?): String {
+        if (order.isNullOrBlank()) return ""
+        val trimmed = order.trim()
+        val allowedColumns = setOf(
+            ContasContract.Colunas.COLUNA_NOME_CONTA,
+            ContasContract.Colunas.COLUNA_TIPO_CONTA,
+            ContasContract.Colunas.COLUNA_CLASSE_CONTA,
+            ContasContract.Colunas.COLUNA_CATEGORIA_CONTA,
+            ContasContract.Colunas.COLUNA_DIA_DATA_CONTA,
+            ContasContract.Colunas.COLUNA_MES_DATA_CONTA,
+            ContasContract.Colunas.COLUNA_ANO_DATA_CONTA,
+            ContasContract.Colunas.COLUNA_VALOR_CONTA,
+            ContasContract.Colunas.COLUNA_PAGOU_CONTA,
+            ContasContract.Colunas.COLUNA_NR_REPETICAO_CONTA,
+            ContasContract.Colunas.COLUNA_QT_REPETICOES_CONTA,
+            ContasContract.Colunas.COLUNA_INTERVALO_CONTA,
+            ContasContract.Colunas.COLUNA_CODIGO_CONTA,
+            ContasContract.Colunas.COLUNA_VALOR_JUROS,
+            "_id"
+        )
+
+        val parts = trimmed.split(",")
+        val validParts = mutableListOf<String>()
+        for (part in parts) {
+            val tokens = part.trim().split(Regex("\\s+"))
+            if (tokens.isEmpty() || tokens[0].isBlank()) continue
+            val col = tokens[0].lowercase()
+            if (!allowedColumns.contains(col)) {
+                return "dia_data ASC"
+            }
+            val dir = if (tokens.size > 1 && tokens[1].equals("DESC", ignoreCase = true)) "DESC" else "ASC"
+            validParts.add("$col $dir")
+        }
+        return if (validParts.isEmpty()) "dia_data ASC" else validParts.joinToString(", ")
     }
 }

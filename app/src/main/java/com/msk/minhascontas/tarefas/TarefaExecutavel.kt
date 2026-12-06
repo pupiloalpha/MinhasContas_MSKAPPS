@@ -23,7 +23,7 @@ interface TarefaExecutavel {
      * @param onProgress Callback opcional para relatar o progresso (atual, total).
      * @return true se a execução foi bem-sucedida, false caso contrário.
      */
-    fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)? = null): Boolean
+    suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)? = null): Boolean
 
     /**
      * Retorna a mensagem final (sucesso/falha) para ser exibida ao usuário (Toast).

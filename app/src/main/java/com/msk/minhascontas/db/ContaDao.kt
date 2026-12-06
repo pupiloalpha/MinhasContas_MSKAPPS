@@ -51,7 +51,7 @@ interface ContaDao {
     @Query("DELETE FROM contasListadas WHERE codigo = :codigo AND nr_repeticao >= :nr")
     suspend fun deleteByCodigoFrom(codigo: String, nr: Int)
 
-    @Query("UPDATE contasListadas SET pagou_conta = :pago WHERE (ano_data < :ano) OR (ano_data = :ano AND mes_data < :mes) OR (ano_data = :ano AND mes_data = :mes AND dia_data < :dia) AND pagou_conta = :falta")
+    @Query("UPDATE contasListadas SET pagou_conta = :pago WHERE ((ano_data < :ano) OR (ano_data = :ano AND mes_data < :mes) OR (ano_data = :ano AND mes_data = :mes AND dia_data < :dia)) AND pagou_conta = :falta")
     suspend fun updatePastDueToPaid(ano: Int, mes: Int, dia: Int, pago: String, falta: String): Int
 
     @Query("UPDATE contasListadas SET pagou_conta = :falta WHERE pagou_conta != :pago")

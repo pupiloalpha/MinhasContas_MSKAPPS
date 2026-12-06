@@ -27,7 +27,7 @@ class SalvarContaTarefa(
         return context?.getString(R.string.mensagem_salvando_contas)
     }
 
-    override fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
+    override suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
         if (context == null) return false
         val repository = ContasRepository.getInstance(context)
 
@@ -56,9 +56,7 @@ class SalvarContaTarefa(
 
     override fun getMensagemResultado(context: Context?): String? {
         return if (this.isSalvamentoBemSucedido) {
-            context?.getString(R.string.dica_conta_criada)?.let {
-                String.format(it, contaParaSalvar.nome)
-            }
+            context?.getString(R.string.dica_conta_criada, contaParaSalvar.nome)
         } else {
             context?.getString(R.string.erro_salvar_conta)
         }

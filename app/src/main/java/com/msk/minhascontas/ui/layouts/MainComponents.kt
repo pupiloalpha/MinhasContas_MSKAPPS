@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.AutoAwesome
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
@@ -36,8 +35,6 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.outlined.Circle
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -46,6 +43,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
@@ -69,6 +67,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -86,12 +85,11 @@ import com.msk.minhascontas.db.ContasContract
 import com.msk.minhascontas.features.resumos.ResumoTipoDiario
 import com.msk.minhascontas.features.resumos.ResumoTipoMensal
 import com.msk.minhascontas.utils.LabelUtils
-import com.msk.minhascontas.viewmodel.ContasViewModel
+import com.msk.minhascontas.features.contas.ContasViewModel
 import kotlinx.coroutines.flow.filter
 import java.text.DateFormat
 import java.text.NumberFormat
 import java.util.Calendar
-import java.util.Locale
 import kotlin.math.abs
 
 @Composable
@@ -529,7 +527,8 @@ fun SelectionTopAppBar(
             Column {
                 Text(
                     text = if (count == 1) selectedContas.first().nome else pluralStringResource(R.plurals.selecao, count, count),
-                    style = MaterialTheme.typography.titleLarge
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
                 )
                 if (total > 0) {
                     Text(text = currencyFormat.format(total), style = MaterialTheme.typography.bodySmall)
@@ -596,95 +595,107 @@ fun StandardTopAppBar(
     onSobreClick: (() -> Unit)? = null,
     hasUnreadNotifications: Boolean = false,
     onShowNotifications: (() -> Unit)? = null,
+    isSyncing: Boolean = false,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     actions: @Composable (RowScope.() -> Unit)? = null,
     titleContent: @Composable (() -> Unit)? = null
 ) {
-    TopAppBar(
-        title = {
-            if (titleContent != null) {
-                titleContent()
-            } else if (title != null) {
-                Column {
-                    Text(text = title, style = MaterialTheme.typography.titleLarge)
-                    if (!subtitle.isNullOrBlank()) {
-                        Text(text = subtitle, style = MaterialTheme.typography.bodySmall)
+    Column {
+        TopAppBar(
+            title = {
+                if (titleContent != null) {
+                    titleContent()
+                } else if (title != null) {
+                    Column {
+                        Text(text = title,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis)
+                        if (!subtitle.isNullOrBlank()) {
+                            Text(text = subtitle, style = MaterialTheme.typography.bodySmall)
+                        }
                     }
                 }
-            }
-        },
-        navigationIcon = {
-            if (onBackClick != null) {
-                IconButton(onClick = onBackClick) {
-                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
-                }
-            }
-        },
-        actions = {
-            if (actions != null) {
-                actions()
-            } else {
-                if (hasUnreadNotifications && onShowNotifications != null) {
-                    IconButton(onClick = onShowNotifications) {
-                        Icon(Icons.Default.NotificationsActive, contentDescription = null, tint = Color.Yellow)
+            },
+            navigationIcon = {
+                if (onBackClick != null) {
+                    IconButton(onClick = onBackClick) {
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Voltar")
                     }
                 }
-                if (onFilterClick != null) {
-                    IconButton(onClick = onFilterClick) {
-                        Icon(painterResource(R.drawable.ic_filter_list_white), contentDescription = "Filtrar")
+            },
+            actions = {
+                if (actions != null) {
+                    actions()
+                } else {
+                    if (hasUnreadNotifications && onShowNotifications != null) {
+                        IconButton(onClick = onShowNotifications) {
+                            Icon(Icons.Default.NotificationsActive, contentDescription = null, tint = Color.Yellow)
+                        }
                     }
-                }
-                if (onSearchClick != null) {
-                    IconButton(onClick = onSearchClick) {
-                        Icon(Icons.Default.Search, contentDescription = "Buscar")
+                    if (onFilterClick != null) {
+                        IconButton(onClick = onFilterClick) {
+                            Icon(painterResource(R.drawable.ic_filter_list_white), contentDescription = "Filtrar")
+                        }
                     }
-                }
-                if (onShareClick != null) {
-                    IconButton(onClick = onShareClick) {
-                        Icon(Icons.Default.Share, contentDescription = "Compartilhar")
+                    if (onSearchClick != null) {
+                        IconButton(onClick = onSearchClick) {
+                            Icon(Icons.Default.Search, contentDescription = "Buscar")
+                        }
                     }
-                }
+                    if (onShareClick != null) {
+                        IconButton(onClick = onShareClick) {
+                            Icon(Icons.Default.Share, contentDescription = "Compartilhar")
+                        }
+                    }
 
-                var showMenu by remember { mutableStateOf(false) }
-                val showAi = onAiAnalysisClick != null
-                val showAjustes = onAjustesClick != null
-                val showSobre = onSobreClick != null
+                    var showMenu by remember { mutableStateOf(false) }
+                    val showAi = onAiAnalysisClick != null
+                    val showAjustes = onAjustesClick != null
+                    val showSobre = onSobreClick != null
 
-                if (showAi || showAjustes || showSobre) {
-                    IconButton(onClick = { showMenu = !showMenu }) {
-                        Icon(Icons.Default.MoreVert, contentDescription = "Menu")
-                    }
-                    DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
-                        if (showAi) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.consultoria_ia)) },
-                                leadingIcon = { Icon(Icons.Default.AutoAwesome, null) },
-                                onClick = { showMenu = false; onAiAnalysisClick?.invoke() }
-                            )
+                    if (showAi || showAjustes || showSobre) {
+                        IconButton(onClick = { showMenu = !showMenu }) {
+                            Icon(Icons.Default.MoreVert, contentDescription = "Menu")
                         }
-                        if (showAjustes) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.menu_ajustes)) },
-                                leadingIcon = { Icon(Icons.Default.Settings, null) },
-                                onClick = { showMenu = false; onAjustesClick?.invoke() }
-                            )
-                        }
-                        if (showSobre) {
-                            DropdownMenuItem(
-                                text = { Text(stringResource(R.string.menu_sobre)) },
-                                leadingIcon = { Icon(Icons.Default.Info, null) },
-                                onClick = { showMenu = false; onSobreClick?.invoke() }
-                            )
+                        DropdownMenu(expanded = showMenu, onDismissRequest = { showMenu = false }) {
+                            if (showAi) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.consultoria_ia)) },
+                                    leadingIcon = { Icon(Icons.Default.AutoAwesome, null) },
+                                    onClick = { showMenu = false; onAiAnalysisClick?.invoke() }
+                                )
+                            }
+                            if (showAjustes) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.menu_ajustes)) },
+                                    leadingIcon = { Icon(Icons.Default.Settings, null) },
+                                    onClick = { showMenu = false; onAjustesClick?.invoke() }
+                                )
+                            }
+                            if (showSobre) {
+                                DropdownMenuItem(
+                                    text = { Text(stringResource(R.string.menu_sobre)) },
+                                    leadingIcon = { Icon(Icons.Default.Info, null) },
+                                    onClick = { showMenu = false; onSobreClick?.invoke() }
+                                )
+                            }
                         }
                     }
                 }
-            }
-        },
-        colors = TopAppBarDefaults.topAppBarColors(
-            containerColor = containerColor,
-            titleContentColor = MaterialTheme.colorScheme.onPrimary,
-            navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
-            actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+            },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = containerColor,
+                titleContentColor = MaterialTheme.colorScheme.onPrimary,
+                navigationIconContentColor = MaterialTheme.colorScheme.onPrimary,
+                actionIconContentColor = MaterialTheme.colorScheme.onPrimary
+            )
         )
-    )
+        if (isSyncing) {
+            LinearProgressIndicator(
+                modifier = Modifier.fillMaxWidth().height(2.dp),
+                color = colorResource(R.color.tab_indicator),
+                trackColor = containerColor
+            )
+        }
+    }
 }

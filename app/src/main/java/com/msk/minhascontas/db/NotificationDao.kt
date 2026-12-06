@@ -21,6 +21,9 @@ interface NotificationDao {
     @Query("SELECT * FROM ${Notificacoes.TABELA_NOME} WHERE titulo = :titulo AND mensagem = :mensagem AND date(data_criacao/1000, 'unixepoch', 'localtime') = date('now', 'localtime') LIMIT 1")
     suspend fun findDuplicateToday(titulo: String, mensagem: String): Notificacao?
 
+    @Query("SELECT * FROM ${Notificacoes.TABELA_NOME} WHERE ${Notificacoes.COLUNA_TIPO} = :tipo AND ( (:idExterno IS NULL) OR (mensagem LIKE '%' || :idExterno || '%') ) LIMIT 1")
+    suspend fun findUnreadByTypeAndId(tipo: String, idExterno: String?): Notificacao?
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insert(notificacao: Notificacao): Long
 

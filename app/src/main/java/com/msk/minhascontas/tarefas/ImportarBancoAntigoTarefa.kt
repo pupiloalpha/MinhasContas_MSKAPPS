@@ -25,7 +25,7 @@ class ImportarBancoAntigoTarefa(private val arquivoUri: Uri?) : TarefaExecutavel
         return context?.getString(R.string.aguarde_importacao)
     }
 
-    override fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
+    override suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
         if (context == null) return false
         val repository = ContasRepository.getInstance(context)
 

@@ -15,7 +15,7 @@ sealed class DetailDestination : Parcelable {
     @Parcelize
     data object Metas : DetailDestination()
     @Parcelize
-    data object Planejamento : DetailDestination()
+    data class Planejamento(val metaId: String? = null) : DetailDestination()
     @Parcelize
     data object Ajustes : DetailDestination()
     @Parcelize

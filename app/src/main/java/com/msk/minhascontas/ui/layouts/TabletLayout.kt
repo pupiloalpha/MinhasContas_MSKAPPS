@@ -8,7 +8,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.PagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
@@ -34,7 +32,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.fragment.app.FragmentManager
@@ -43,21 +40,21 @@ import com.msk.minhascontas.utils.DetailDestination
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.ContasContract
 import com.msk.minhascontas.db.ContasRepository
-import com.msk.minhascontas.db.DBContas
 import com.msk.minhascontas.db.ContaFilter
 import com.msk.minhascontas.features.graficos.GraficosScreen
 import com.msk.minhascontas.features.info.Ajustes
-import com.msk.minhascontas.features.planos.PlanejamentoScreen
+import com.msk.minhascontas.features.metas.PlanejamentoScreen
 import com.msk.minhascontas.utils.AlertaCalendario
 import com.msk.minhascontas.features.info.SobreScreen
-import com.msk.minhascontas.ui.MetasScreen
-import com.msk.minhascontas.features.planos.PlanejamentoViewModel
+import com.msk.minhascontas.features.metas.MetasScreen
+import com.msk.minhascontas.features.metas.PlanejamentoViewModel
 import com.msk.minhascontas.features.planos.PlanoFinanceiroScreen
-import com.msk.minhascontas.ui.EditarContaScreen
-import com.msk.minhascontas.ui.PersonalizarCategoriasScreen
-import com.msk.minhascontas.ui.PesquisaScreen
+import com.msk.minhascontas.features.contas.EditarContaScreen
+import com.msk.minhascontas.features.metas.PersonalizarCategoriasScreen
+import com.msk.minhascontas.features.listas.PesquisaScreen
 import com.msk.minhascontas.utils.AjustesUtils
-import com.msk.minhascontas.viewmodel.ContasViewModel
+import com.msk.minhascontas.features.contas.ContasViewModel
+import com.msk.minhascontas.features.contas.EditarContaViewModel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -125,6 +122,7 @@ fun TabletLayout(
     }
 
     val dateState by contasViewModel.currentDateState.collectAsState()
+    val isSyncing by contasViewModel.isInitializing.collectAsState()
     val viewState by contasViewModel.viewState.collectAsState()
     val scope = rememberCoroutineScope()
     val isMonthly = viewState?.isMonthlySummary ?: true
@@ -204,7 +202,9 @@ fun TabletLayout(
         label = "appBarColor"
     )
 
-    val appBarTotal by produceState<Double?>(initialValue = null, currentDetail, dateState, isMonthly) {
+    var refreshTotalTrigger by remember { mutableIntStateOf(0) }
+
+    val appBarTotal by produceState<Double?>(initialValue = null, currentDetail, dateState, isMonthly, refreshTotalTrigger) {
         value = if (currentDetail is DetailDestination.Contas) {
             val mes = dateState?.mes ?: 1
             val ano = dateState?.ano ?: 2024
@@ -215,12 +215,13 @@ fun TabletLayout(
                 val filtro = currentDetail.filtro
                 val categoria = currentDetail.categoria
 
-                if (categoria >= 0) {
-                    contasRepository?.somaValoresPorFiltro(ano, mes, tipo, -1, categoria, null, if (isMonthly) -1 else (dateState?.dia ?: -1))
-                } else if (tipo == -2) {
+                // Correção: Verificação de tipo == -2 antes de categoria >= 0
+                if (tipo == -2) {
                     val totalDespesasCat8 = contasRepository?.somaValoresPorFiltro(ano, mes, ContasContract.TIPO_DESPESA, -1, 8, null) ?: 0.0
                     val totalAplicacoes = contasRepository?.somaValoresPorFiltro(ano, mes, ContasContract.TIPO_APLICACAO, -1, -1, null) ?: 0.0
                     totalDespesasCat8 + totalAplicacoes
+                } else if (categoria >= 0) {
+                    contasRepository?.somaValoresPorFiltro(ano, mes, tipo, -1, categoria, null, if (isMonthly) -1 else (dateState?.dia ?: -1))
                 } else if (tipo != -1) {
                     val filter = ContaFilter().setMes(mes).setAno(ano).setDiaFim(diaFim)
                     filter.setTipo(tipo)
@@ -332,10 +333,7 @@ fun TabletLayout(
                                 }
                                 withContext(Dispatchers.Main) {
                                     selectedIds = emptySet()
-                                    // Força a atualização do produceState da TopAppBar
-                                    val currentPos = contasViewModel.viewPagerPosition.value
-                                    contasViewModel.setViewPagerPosition(-1)
-                                    contasViewModel.setViewPagerPosition(currentPos)
+                                    refreshTotalTrigger++
                                 }
                             }
                         },
@@ -345,10 +343,7 @@ fun TabletLayout(
                                 selectedIds.forEach { contasRepository?.excluirConta(it) }
                                 withContext(Dispatchers.Main) {
                                     selectedIds = emptySet()
-                                    // Força a atualização do produceState da TopAppBar
-                                    val currentPos = contasViewModel.viewPagerPosition.value
-                                    contasViewModel.setViewPagerPosition(-1)
-                                    contasViewModel.setViewPagerPosition(currentPos)
+                                    refreshTotalTrigger++
                                 }
                             }
                         },
@@ -385,6 +380,7 @@ fun TabletLayout(
                         onSobreClick = { overlayDestination = DetailDestination.Sobre },
                         hasUnreadNotifications = hasUnreadNotifications,
                         onShowNotifications = onShowNotifications,
+                        isSyncing = isSyncing,
                         containerColor = appBarColor
                     )
                 }
@@ -448,10 +444,7 @@ fun TabletLayout(
                                                     overlayDestination = DetailDestination.Planejamento(metaId)
                                                 },
                                                 onListaAtualizada = {
-                                                    // Força a atualização do produceState da TopAppBar
-                                                    val currentPos = contasViewModel.viewPagerPosition.value
-                                                    contasViewModel.setViewPagerPosition(-1)
-                                                    contasViewModel.setViewPagerPosition(currentPos)
+                                                    refreshTotalTrigger++
                                                 }
                                             )
                                         }
@@ -522,7 +515,7 @@ fun TabletLayout(
                         }
                     )
                     is DetailDestination.EditarConta -> {
-                        val editarViewModel: com.msk.minhascontas.viewmodel.EditarContaViewModel = viewModel()
+                        val editarViewModel: EditarContaViewModel = viewModel()
                         LaunchedEffect(dest.ids) { editarViewModel.loadContas(dest.ids) }
                         EditarContaScreen(
                             viewModel = editarViewModel,

@@ -52,13 +52,15 @@ class BarraProgresso(context: Context?, private val tarefa: TarefaExecutavel) :
 
         // Execução da tarefa, a única lógica de negócio
         // Passamos um callback para que a tarefa possa reportar seu progresso real
-        return tarefa.executarTarefa(context = context) { atual, total ->
-            if (total > 0) {
-                // Normaliza o progresso para o valor 'max' (quantidade) definido no diálogo
-                val progressoCalculado = (atual.toLong() * quantidade / total).toInt()
-                publishProgress(progressoCalculado)
-            } else {
-                publishProgress(atual)
+        return kotlinx.coroutines.runBlocking {
+            tarefa.executarTarefa(context = context) { atual, total ->
+                if (total > 0) {
+                    // Normaliza o progresso para o valor 'max' (quantidade) definido no diálogo
+                    val progressoCalculado = (atual.toLong() * quantidade / total).toInt()
+                    publishProgress(progressoCalculado)
+                } else {
+                    publishProgress(atual)
+                }
             }
         }
     }

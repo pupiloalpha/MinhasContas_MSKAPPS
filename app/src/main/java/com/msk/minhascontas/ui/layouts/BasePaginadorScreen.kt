@@ -1,8 +1,6 @@
 package com.msk.minhascontas.ui.layouts
 
 import android.annotation.SuppressLint
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -20,28 +18,19 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Event
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.Payment
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.Conta
 import com.msk.minhascontas.db.ContasRepository
 import com.msk.minhascontas.features.ai.AIResult
-import com.msk.minhascontas.viewmodel.ContasViewModel
+import com.msk.minhascontas.features.contas.ContasViewModel
 import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Calendar
@@ -100,13 +89,19 @@ fun BasePaginadorScreen(
 
     LaunchedEffect(pagerState) {
         snapshotFlow { pagerState.settledPage }.collect { page ->
-            contasViewModel.setViewPagerPosition(page)
+            if (contasViewModel.viewPagerPosition.value != page) {
+                contasViewModel.setViewPagerPosition(page)
+            }
+            onSelectionClear()
         }
     }
 
     val currentViewModelPosition by contasViewModel.viewPagerPosition.collectAsState()
     LaunchedEffect(currentViewModelPosition) {
-        if (currentViewModelPosition in 0 until totalPages && pagerState.currentPage != currentViewModelPosition) {
+        if (currentViewModelPosition in 0 until totalPages &&
+            pagerState.currentPage != currentViewModelPosition &&
+            !pagerState.isScrollInProgress
+        ) {
             pagerState.animateScrollToPage(currentViewModelPosition)
         }
     }
@@ -114,35 +109,7 @@ fun BasePaginadorScreen(
     if (isAiLoading) AiLoadingDialog()
 
     aiAnalysisResult?.let { result ->
-        when (result) {
-            is AIResult.Success -> AiResultDialog(result = result, onDismiss = { contasViewModel.clearAiResult() })
-            is AIResult.Error -> {
-                AlertDialog(
-                    onDismissRequest = { contasViewModel.clearAiResult() },
-                    title = { Text(stringResource(R.string.gemini_title)) },
-                    text = { Text(stringResource(R.string.ai_error_fallback_msg)) },
-                    confirmButton = {
-                        TextButton(onClick = {
-                            try {
-                                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("https://gemini.google.com/")))
-                            } catch (e: Exception) {
-                                Toast.makeText(context, "Erro ao abrir browser", Toast.LENGTH_SHORT).show()
-                            }
-                            contasViewModel.clearAiResult()
-                        }) { Text(stringResource(R.string.ai_send_gemini)) }
-                    },
-                    dismissButton = {
-                        TextButton(onClick = {
-                            val clipboard = context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-                            val clip = ClipData.newPlainText("AI Prompt", result.fullPrompt)
-                            clipboard.setPrimaryClip(clip)
-                            Toast.makeText(context, R.string.ai_prompt_copied, Toast.LENGTH_SHORT).show()
-                            contasViewModel.clearAiResult()
-                        }) { Text(stringResource(R.string.ai_copy_prompt)) }
-                    }
-                )
-            }
-        }
+        AiResultDialog(result = result, onDismiss = { contasViewModel.clearAiResult() })
     }
 
     Scaffold(

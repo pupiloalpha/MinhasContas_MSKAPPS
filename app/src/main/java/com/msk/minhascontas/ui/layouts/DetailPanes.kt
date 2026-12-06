@@ -11,7 +11,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.core.content.edit
 import androidx.documentfile.provider.DocumentFile
-import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.ContasRepository
@@ -20,12 +19,12 @@ import com.msk.minhascontas.features.listas.ListaMensalContasScreen
 import com.msk.minhascontas.tarefas.BarraProgresso
 import com.msk.minhascontas.tarefas.ExportarExcelTarefa
 import com.msk.minhascontas.tarefas.ImportarBancoAntigoTarefa
-import com.msk.minhascontas.ui.AjustesScreen
-import com.msk.minhascontas.ui.CriarContaScreen
+import com.msk.minhascontas.features.info.AjustesScreen
+import com.msk.minhascontas.features.contas.CriarContaScreen
 import com.msk.minhascontas.utils.DetailDestination
-import com.msk.minhascontas.viewmodel.AjustesViewModel
-import com.msk.minhascontas.viewmodel.ContasViewModel
-import com.msk.minhascontas.viewmodel.CriarContaViewModel
+import com.msk.minhascontas.features.info.AjustesViewModel
+import com.msk.minhascontas.features.contas.ContasViewModel
+import com.msk.minhascontas.features.contas.CriarContaViewModel
 import java.util.Calendar
 
 @Composable

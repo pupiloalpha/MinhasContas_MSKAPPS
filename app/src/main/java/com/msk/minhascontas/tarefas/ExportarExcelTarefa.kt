@@ -24,7 +24,7 @@ class ExportarExcelTarefa(
         return context?.getString(R.string.aguarde_exportacao)
     }
 
-    override fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
+    override suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
         // Handle nullable context
         if (context == null) {
             mensagemResultado = "Erro: Contexto nulo."
@@ -32,36 +32,68 @@ class ExportarExcelTarefa(
         }
 
         val repository = ContasRepository.getInstance(context)
-        var dadosDetalheCursor: Cursor? = null
         var sucesso: Boolean
 
         try {
             onProgress?.invoke(10, 100)
-            // 1. Coleta os dados de resumo e nomes das linhas
-            val valoresResumo =
-                repository.coletaDadosResumo(context, mesExportacao, anoExportacao)
+            // 1. Coleta os dados brutos e nomes das linhas
+            val reportSummary = repository.getReportSummary(mesExportacao, anoExportacao)
             val nomesLinhas = repository.getNomeLinhas(context)
+            
+            // Formatação dos valores (Delegado à Tarefa, removendo do repositório)
+            val ptBr = java.util.Locale("pt", "BR")
+            val dinheiro = java.text.NumberFormat.getCurrencyInstance(ptBr)
+            
+            val despesasCategorias = context.resources.getStringArray(R.array.TipoDespesa)
+            val receitasCategorias = context.resources.getStringArray(R.array.TipoReceita)
+            val aplicacoesCategorias = context.resources.getStringArray(R.array.TipoAplicacao)
+            
+            val ajusteReceita = if (receitasCategorias.size > 1) receitasCategorias.size else 0
+            val numLinhasResumo = despesasCategorias.size + ajusteReceita + aplicacoesCategorias.size + 9
+            val valoresResumo = arrayOfNulls<String>(numLinhasResumo)
+            var indice = 0
+
+            valoresResumo[indice++] = ""
+            for (i in despesasCategorias.indices) {
+                valoresResumo[indice++] = dinheiro.format(reportSummary.despesasPorCategoria[i] ?: 0.0)
+            }
+
+            valoresResumo[indice++] = ""
+            if (receitasCategorias.size > 1) {
+                for (i in receitasCategorias.indices) {
+                    valoresResumo[indice++] = dinheiro.format(reportSummary.receitasPorCategoria[i] ?: 0.0)
+                }
+            }
+
+            valoresResumo[indice++] = ""
+            for (i in aplicacoesCategorias.indices) {
+                valoresResumo[indice++] = dinheiro.format(reportSummary.aplicacoesPorClasse[i] ?: 0.0)
+            }
+
+            valoresResumo[indice++] = dinheiro.format(reportSummary.saldo)
+            valoresResumo[indice++] = dinheiro.format(reportSummary.totalDespesasPagas)
+            valoresResumo[indice++] = dinheiro.format(reportSummary.totalDespesasPendentes)
+            valoresResumo[indice++] = dinheiro.format(reportSummary.totalReceitasRecebidas)
+            valoresResumo[indice++] = dinheiro.format(reportSummary.totalReceitasPendentes)
+            valoresResumo[indice] = dinheiro.format(reportSummary.totalAplicacoes)
 
             onProgress?.invoke(40, 100)
-            // 2. Coleta os dados detalhados como Cursor
-            dadosDetalheCursor = repository.getListaContasCompletaCursor(mesExportacao, anoExportacao)
+            // 2. Coleta os dados detalhados do Room
+            val dadosDetalheLista = repository.getListaContasCompleta(mesExportacao, anoExportacao).toMutableList()
 
             onProgress?.invoke(60, 100)
-            // 3. CONVERTE O CURSOR PARA LISTA DE CONTAS
-            val dadosDetalheLista = repository.cursorToListaContas(dadosDetalheCursor)
-
-            onProgress?.invoke(80, 100)
-            // 3.5 Coleta metas
+            // 3. Coleta metas
             val metas = repository.getMetasSincrono()
 
-            // 4. Chama CriaExcel com a Lista (AGORA COM 6 ARGUMENTOS)
+            onProgress?.invoke(80, 100)
+            // 4. Chama CriaExcel com a Lista
             val erro = excel.CriaExcel(
                 context,
                 arquivoUri,
-                nomesLinhas,  // Argumento 3: Nomes das linhas (Aba RESUMO)
-                valoresResumo,  // Argumento 4: Valores do resumo (Aba RESUMO)
-                dadosDetalheLista, // Argumento 5: Lista de objetos Conta (Aba DADOS)
-                metas // Argumento 6: Metas Financeiras
+                nomesLinhas,
+                valoresResumo,
+                dadosDetalheLista,
+                metas
             )
 
             if (erro == 0) {
@@ -76,8 +108,6 @@ class ExportarExcelTarefa(
             Log.e(TAG, "Erro durante a exportação: " + e.message, e)
             mensagemResultado = context.getString(R.string.dica_erro_exporta_excel)
             sucesso = false
-        } finally {
-            dadosDetalheCursor?.close()
         }
         return sucesso
     }

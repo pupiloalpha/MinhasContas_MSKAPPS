@@ -1,11 +1,5 @@
 package com.msk.minhascontas.ui.layouts
 
-import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
-import androidx.compose.animation.scaleIn
-import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
@@ -16,30 +10,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import kotlinx.coroutines.launch
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -48,7 +31,7 @@ import androidx.fragment.app.FragmentManager
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.ContasRepository
-import com.msk.minhascontas.viewmodel.ContasViewModel
+import com.msk.minhascontas.features.contas.ContasViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -76,6 +59,7 @@ fun MobileLayout(
     // Para o MobileLayout da Activity principal, o título é fixo como o nome do app
     // Já que as listas detalhadas abrem em novas Activities.
     val appBarTitle = stringResource(R.string.app_name)
+    val isSyncing by contasViewModel.isInitializing.collectAsState()
 
     Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
         StandardTopAppBar(
@@ -95,6 +79,7 @@ fun MobileLayout(
             onSobreClick = onNavigateToSobre,
             hasUnreadNotifications = hasUnreadNotifications,
             onShowNotifications = onShowNotifications,
+            isSyncing = isSyncing,
             containerColor = colorResource(R.color.primary)
         )
 

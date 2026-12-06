@@ -82,15 +82,16 @@ class ContaFilter : Serializable {
             if (!nome.isNullOrEmpty()) {
                 clauses.add("${Colunas.COLUNA_NOME_CONTA} LIKE ?")
             }
-            if (tipo != -1) {
-                clauses.add("${Colunas.COLUNA_TIPO_CONTA} = ?")
-            }
-            if (classe != -1) {
-                clauses.add("${Colunas.COLUNA_CLASSE_CONTA} = ?")
-            }
-            if (categoria != -1) {
-                clauses.add("${Colunas.COLUNA_CATEGORIA_CONTA} = ?")
-            }
+        }
+
+        if (tipo != -1) {
+            clauses.add("${Colunas.COLUNA_TIPO_CONTA} = ?")
+        }
+        if (classe != -1) {
+            clauses.add("${Colunas.COLUNA_CLASSE_CONTA} = ?")
+        }
+        if (categoria != -1) {
+            clauses.add("${Colunas.COLUNA_CATEGORIA_CONTA} = ?")
         }
 
         codigoConta?.let { clauses.add("${Colunas.COLUNA_CODIGO_CONTA} = ?") }
@@ -121,19 +122,20 @@ class ContaFilter : Serializable {
 
         if (isPesquisaGlobal) {
             if (!nome.isNullOrEmpty()) args.add("%$nome%")
-            categoriasIn?.forEach { args.add(it.toString()) }
-            classesIn?.forEach { args.add(it.toString()) }
-            tiposIn?.forEach { args.add(it.toString()) }
+            categoriasIn?.let { if (it.isNotEmpty()) it.forEach { cat -> args.add(cat.toString()) } }
+            classesIn?.let { if (it.isNotEmpty()) it.forEach { cls -> args.add(cls.toString()) } }
+            tiposIn?.let { if (it.isNotEmpty()) it.forEach { tp -> args.add(tp.toString()) } }
             valorGlobal?.let { args.add(it.toString()) }
             diaGlobal?.let { args.add(it.toString()) }
             mesGlobal?.let { args.add(it.toString()) }
             anoGlobal?.let { args.add(it.toString()) }
         } else {
             if (!nome.isNullOrEmpty()) args.add("%$nome%")
-            if (tipo != -1) args.add(tipo.toString())
-            if (classe != -1) args.add(classe.toString())
-            if (categoria != -1) args.add(categoria.toString())
         }
+
+        if (tipo != -1) args.add(tipo.toString())
+        if (classe != -1) args.add(classe.toString())
+        if (categoria != -1) args.add(categoria.toString())
 
         codigoConta?.let { args.add(it) }
         if (nrRepeticaoMin > 0) args.add(nrRepeticaoMin.toString())

@@ -5,7 +5,7 @@ import android.util.Log
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.Conta
 import com.msk.minhascontas.db.ContasRepository
-import com.msk.minhascontas.db.DBContas.TipoAtualizacao
+import com.msk.minhascontas.db.TipoAtualizacao
 import com.msk.minhascontas.features.widget.ResumoMensalWidgetProvider
 
 /**
@@ -26,7 +26,7 @@ class AtualizarContaTarefa(
         return context?.getString(R.string.mensagem_atualizando_contas)
     }
 
-    override fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
+    override suspend fun executarTarefa(context: Context?, onProgress: ((Int, Int) -> Unit)?): Boolean {
         if (context == null) return false
         val repository = ContasRepository.getInstance(context)
         try {
@@ -55,10 +55,7 @@ class AtualizarContaTarefa(
     override fun getMensagemResultado(context: Context?): String? {
         if (context == null) return null
         return if (atualizacaoBemSucedida) {
-            String.format(
-                context.getString(R.string.dica_conta_alterada),
-                contaParaAtualizar.nome
-            )
+            context.getString(R.string.dica_conta_alterada, contaParaAtualizar.nome)
         } else {
             context.getString(R.string.erro_atualizar_conta)
         }
