@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.text.HtmlCompat
 import com.msk.minhascontas.R
+import com.msk.minhascontas.ui.layouts.StandardTopAppBar
 import com.msk.minhascontas.ui.theme.MinhasContasTheme
 
 class Sobre : ComponentActivity() {
@@ -84,20 +85,10 @@ fun SobreScreen(versao: String, onBack: () -> Unit) {
     Scaffold(
         modifier = Modifier.systemBarsPadding(),
         topBar = {
-            TopAppBar(
-                title = { Text(stringResource(id = R.string.menu_sobre), color = Color.White) },
-                navigationIcon = {
-                    IconButton(onClick = onBack) {
-                        Icon(
-                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                            contentDescription = "Voltar",
-                            tint = Color.White
-                        )
-                    }
-                },
-                colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = MaterialTheme.colorScheme.primary
-                )
+            StandardTopAppBar(
+                title = stringResource(id = R.string.menu_sobre),
+                onBackClick = onBack,
+                containerColor = MaterialTheme.colorScheme.primary
             )
         }
     ) { innerPadding ->
@@ -110,7 +101,7 @@ fun SobreScreen(versao: String, onBack: () -> Unit) {
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Image(
-                painter = painterResource(id = R.mipmap.ic_launcher),
+                painter = painterResource(id = R.drawable.ic_launcher),
                 contentDescription = null,
                 modifier = Modifier.size(100.dp)
             )
@@ -132,7 +123,7 @@ fun SobreScreen(versao: String, onBack: () -> Unit) {
 
             Spacer(modifier = Modifier.height(24.dp))
 
-            val sobreText = stringResource(id = R.string.sobre, versao)
+            val sobreText = stringResource(id = R.string.sobre_app)
             val textColor = MaterialTheme.colorScheme.onSurface
 
             AndroidView(
@@ -141,11 +132,12 @@ fun SobreScreen(versao: String, onBack: () -> Unit) {
                         textAlignment = View.TEXT_ALIGNMENT_VIEW_START
                         setTextColor(textColor.toArgb())
                         textSize = 16f
-                        Linkify.addLinks(this, Linkify.ALL)
+                        movementMethod = android.text.method.LinkMovementMethod.getInstance()
                     }
                 },
                 update = { textView ->
                     textView.text = HtmlCompat.fromHtml(sobreText, HtmlCompat.FROM_HTML_MODE_LEGACY)
+                    Linkify.addLinks(textView, Linkify.ALL)
                 },
                 modifier = Modifier.fillMaxWidth()
             )

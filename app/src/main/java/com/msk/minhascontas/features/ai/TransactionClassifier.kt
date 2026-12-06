@@ -3,7 +3,7 @@ package com.msk.minhascontas.features.ai
 import android.content.Context
 import android.util.Log
 import com.google.ai.client.generativeai.GenerativeModel
-import com.msk.minhascontas.BuildConfig
+// Removed invalid import
 import com.msk.minhascontas.db.ContasContract
 import kotlinx.coroutines.*
 import kotlin.collections.iterator
@@ -21,21 +21,21 @@ class TransactionClassifier(private val context: Context) {
             "receita" to listOf(
                 "salario", "rendimento", "deposito", "transferencia recebida", "credito", "pagamento recebido",
                 "remuneracao", "vencimentos", "proventos", "pix recebido", "recebido", "reembolso", "estorno", 
-                "venda", "lucro", "dividendo", "jcp", "bonificacao",
+                "venda", "lucro", "dividendo", "jcp", "bonificacao", "prolabore", "resgate", "ted recebida", "doc recebido",
             ),
             "despesa" to listOf(
                 "pagamento", "compra", "conta", "fatura", "cartao", "uber", "ifood", "mercado",
                 "taxa", "tarifa", "juros", "anuidade", "mensalidade", "pay", "pagto", "debito", "boleto", 
-                "transferencia enviada", "pix enviado", "saque", "iof", "seguro", "desc", "ajuste",
+                "transferencia enviada", "pix enviado", "saque", "iof", "seguro", "desc", "ajuste", "ted enviada", "doc enviado",
             ),
             "aplicacao" to listOf(
-                "investimento", "aplicacao", "resgate", "cdb", "poupanca", "lci", "lca", "tesouro", 
-                "fii", "acoes", "bolsa", "renda variavel", "previdencia",
+                "investimento", "aplicacao", "cdb", "poupanca", "lci", "lca", "tesouro", 
+                "fii", "acoes", "bolsa", "renda variavel", "previdencia", "previd", "fundo", "ativo"
             ),
             "classes" to mapOf(
                 ContasContract.CLASSE_DESPESA_CARTAO to listOf(
                     "visa", "mastercard", "itaucard", "nubank", "digio", "elo", "hipercard", "amex", "american express", 
-                    "credito", "fatura", "itau", "bradesco", "santander", "banco", "card"
+                    "credito", "fatura", "itau", "bradesco", "santander", "banco", "card", "btg", "inter", "ourocard"
                 ),
                 ContasContract.CLASSE_DESPESA_FIXA to listOf(
                     "aluguel", "condominio", "mensalidade", "assinatura", "streaming", "seguro", "plano"
@@ -44,13 +44,13 @@ class TransactionClassifier(private val context: Context) {
             "categorias" to mapOf(
                 ContasContract.CATEGORIA_ALIMENTACAO to listOf(
                     "mercado", "supermercado", "feira", "restaurante", "ifood", "comida", "rest", "bar", "cafe", 
-                    "padaria", "confeitaria", "lanche", "pizza", "burger", "super", "hiper", "atacad", 
+                    "padaria", "confeitaria", "lanche", "pizza", "burger", "super", "hiper", "atacad", "jantar", "almo", "aliment",
                     "mcdonalds", "bk", "starbucks", "pad", "conf", "gastronomia", "sams", "carrefour", "pao de acucar",
                     "extra", "assai", "rappi", "ze delivery", "atacadista", "mercearia", "sacolao"
                 ),
                 ContasContract.CATEGORIA_TRANSPORTE to listOf(
                     "uber", "99", "taxi", "combustivel", "estacionamento", "onibus", "metro", "posto", "gasol", 
-                    "comb", "estac", "pedagio", "auto", "oficina", "pecas", "shell", "ipiranga",
+                    "comb", "estac", "pedagio", "auto", "oficina", "pecas", "shell", "ipiranga", "borracharia",
                     "petrobras", "rodov", "estac", "garagem", "mecanico", "abastec", "sem parar", "veloe", "conectcar"
                 ),
                 ContasContract.CATEGORIA_LAZER to listOf(
@@ -74,7 +74,7 @@ class TransactionClassifier(private val context: Context) {
                 ),
                 ContasContract.CATEGORIA_VESTUARIO to listOf(
                     "roupa", "calcado", "loja", "vestuario", "renner", "riachuelo", "cea", "zara", "nike", "adidas",
-                    "tenis", "moda", "boutique", "acessorios", "caedu", "lupo", "scala"
+                    "tenis", "moda", "boutique", "acessorios", "caedu", "lupo", "scala", "sapato"
                 ),
                 ContasContract.CATEGORIA_INVESTIMENTOS to listOf(
                     "investimento", "aplicacao", "resgate", "cdb", "poupanca", "lci", "lca", "tesouro", 
@@ -132,7 +132,7 @@ class TransactionClassifier(private val context: Context) {
     private val geminiModel by lazy {
         GenerativeModel(
             modelName = "gemini-3.5-flash",
-            apiKey = BuildConfig.GEMINI_API_KEY
+            apiKey = "AQ.Ab8RN6J0AVTFWwI-kguGNCxtFtYqWBhQwfgl6V7rt4bKv4mrmw"
         )
     }
 
@@ -175,23 +175,36 @@ class TransactionClassifier(private val context: Context) {
         val categoriaLocal = detectarCategoria(normalizedDesc, dict)
         val classeLocal = detectarClasse(normalizedDesc, tipoLocal ?: ContasContract.TIPO_DESPESA, dict)
 
+        // CORREÇÃO: Se for Receita ou Aplicação, não aplicamos categorias de Despesa
+        val categoriaFinalLocal = if ((tipoLocal != ContasContract.TIPO_DESPESA) && (categoriaLocal != ContasContract.CATEGORIA_INVESTIMENTOS)) {
+            ContasContract.CATEGORIA_OUTROS
+        } else {
+            categoriaLocal
+        }
+
         // Se encontrou algo específico (não é OUTROS) ou se temos o tipo, retornamos
-        if ((tipoLocal != null) && (categoriaLocal != null && categoriaLocal != ContasContract.CATEGORIA_OUTROS)) {
+        if ((tipoLocal != null) && ((categoriaFinalLocal != null) && (categoriaFinalLocal != ContasContract.CATEGORIA_OUTROS))) {
             return ClassificacaoResult(
                 tipo = tipoLocal,
                 classe = classeLocal,
-                categoria = categoriaLocal
+                categoria = categoriaFinalLocal
             )
         }
 
         // 2. Se a IA é permitida, classificar via Gemini (usando o tipoPadrao como dica)
         if (usarIA) {
             val resultIA = classificarComIA(descricao, tipoLocal ?: tipoPadrao, idioma)
+            
+            // CORREÇÃO: Impedir que a IA retorne categorias de despesa para Receitas ou Aplicações
+            val categoriaIA = if ((tipoLocal ?: tipoPadrao) != ContasContract.TIPO_DESPESA && resultIA.categoria != ContasContract.CATEGORIA_INVESTIMENTOS) {
+                ContasContract.CATEGORIA_OUTROS
+            } else {
+                resultIA.categoria
+            }
+
             // Se a IA falhou em retornar algo útil, usamos o que temos do local
-            if (resultIA.categoria != ContasContract.CATEGORIA_OUTROS || tipoLocal != null) {
+            if (categoriaIA != ContasContract.CATEGORIA_OUTROS || tipoLocal != null) {
                 val tipoFinal = tipoLocal ?: resultIA.tipo
-                // Priorizamos a classe local se ela detectar algo específico (como Cartão),
-                // caso contrário usamos o que a IA sugeriu.
                 val classeFinal = if (classeLocal != ContasContract.CLASSE_DESPESA_VARIAVEL) {
                     classeLocal
                 } else {
@@ -200,7 +213,8 @@ class TransactionClassifier(private val context: Context) {
                 
                 return resultIA.copy(
                     tipo = tipoFinal,
-                    classe = classeFinal
+                    classe = classeFinal,
+                    categoria = categoriaIA
                 )
             }
         }
@@ -210,7 +224,7 @@ class TransactionClassifier(private val context: Context) {
         return ClassificacaoResult(
             tipo = tipoFinal,
             classe = classeLocal,
-            categoria = categoriaLocal ?: ContasContract.CATEGORIA_OUTROS
+            categoria = categoriaFinalLocal ?: ContasContract.CATEGORIA_OUTROS
         )
     }
 
@@ -287,6 +301,7 @@ class TransactionClassifier(private val context: Context) {
                     2. "Mercado", "Supermercado" -> categoria: alimentacao.
                     3. Termos como VISA, MASTER, ITAUCARD, CARD, BANCO -> classe: cartao.
                     4. Aluguel, Condominio, Assinatura -> classe: fixa.
+                    5. Se for receita ou aplicacao, NÃO use categorias de despesa. Use "outros" ou "investimentos".
                     
                     Responda APENAS com JSON:
                     {
@@ -330,7 +345,7 @@ class TransactionClassifier(private val context: Context) {
                 }
                 
                 val tipoFinal = tipoSugerido ?: tipo
-                ClassificacaoResult(tipoFinal, if (tipoSugerido != null) gerarClassePadrao(tipoSugerido) else classe, categoria)
+                ClassificacaoResult(tipoFinal, tipoSugerido?.let { gerarClassePadrao(it) } ?: classe, categoria)
             } catch (e: Exception) {
                 Log.e(TAG, "Erro na classificação por IA: ${e.message}")
                 val fallbackTipo = tipoSugerido ?: ContasContract.TIPO_DESPESA

@@ -7,9 +7,8 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.*
+import androidx.lifecycle.viewmodel.compose.viewModel
 import com.msk.minhascontas.features.info.Ajustes
-import com.msk.minhascontas.ui.DashboardCoachScreen
-import com.msk.minhascontas.ui.SimuladorCoachScreen
 import com.msk.minhascontas.ui.theme.MinhasContasTheme
 import com.msk.minhascontas.utils.AjustesUtils
 
@@ -26,9 +25,12 @@ class PlanoFinanceiroActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
+        val metaId = intent.getStringExtra("metaId")
+        
         setContent {
             MinhasContasTheme {
                 PlanoFinanceiroScreen(
+                    initialMetaId = metaId,
                     onVoltar = { finish() },
                     onSearch = {
                         val intent = Intent("com.msk.minhascontas.BUSCACONTA")
@@ -56,13 +58,26 @@ class PlanoFinanceiroActivity : ComponentActivity() {
 
 @Composable
 fun PlanoFinanceiroScreen(
+    initialMetaId: String? = null,
     onVoltar: () -> Unit,
     onSearch: () -> Unit,
     onAjustes: () -> Unit,
     onSobre: () -> Unit
 ) {
-    var currentScreen by remember { mutableStateOf("dashboard") }
-    var metaSelecionada by remember { mutableStateOf<com.msk.minhascontas.db.MetaFinanceira?>(null) }
+    val viewModel: PlanoFinanceiroViewModel = viewModel()
+    var currentScreen by remember { mutableStateOf(if (initialMetaId != null) "simulador" else "dashboard") }
+    var metaSelecionada by remember { mutableStateOf<MetaFinanceira?>(null) }
+
+    LaunchedEffect(initialMetaId) {
+        if (initialMetaId != null) {
+            val meta = viewModel.getMetaById(initialMetaId)
+            if (meta != null) {
+                metaSelecionada = meta
+            } else {
+                currentScreen = "dashboard"
+            }
+        }
+    }
     
     when (currentScreen) {
         "dashboard" -> {

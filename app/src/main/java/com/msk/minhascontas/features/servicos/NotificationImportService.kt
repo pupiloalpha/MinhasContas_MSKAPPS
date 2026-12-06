@@ -8,6 +8,9 @@ import com.msk.minhascontas.R
 import com.msk.minhascontas.db.Conta
 import com.msk.minhascontas.db.ContasContract
 import com.msk.minhascontas.db.ContasRepository
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.*
 import java.util.regex.Pattern
@@ -50,10 +53,13 @@ class NotificationImportService : NotificationListenerService() {
         val conta = parseNotification(title, text)
         if (conta != null) {
             val repository = ContasRepository.getInstance(this)
-            repository.salvarConta(conta)
-            
-            val currencyFormat = NumberFormat.getCurrencyInstance()
-            Log.d(TAG, "Conta criada a partir da notificação: ${conta.nome} - ${currencyFormat.format(conta.valor)}")
+            val scope = CoroutineScope(Dispatchers.IO)
+            scope.launch {
+                repository.salvarConta(conta)
+                
+                val currencyFormat = NumberFormat.getCurrencyInstance()
+                Log.d(TAG, "Conta criada a partir da notificação: ${conta.nome} - ${currencyFormat.format(conta.valor)}")
+            }
         }
     }
 

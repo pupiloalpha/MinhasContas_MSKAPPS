@@ -4,10 +4,10 @@ import android.content.Intent
 import android.os.Bundle
 import android.provider.CalendarContract
 import android.util.Log
+import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -24,15 +24,17 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.msk.minhascontas.MinhasContas
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.Conta
+import com.msk.minhascontas.features.contas.EditarContaViewModel
 import com.msk.minhascontas.features.info.Ajustes
-import com.msk.minhascontas.ui.EditarContaScreen
-import com.msk.minhascontas.ui.PesquisaScreen
+import com.msk.minhascontas.features.contas.EditarContaScreen
+import com.msk.minhascontas.features.planos.PlanoFinanceiroActivity
 import com.msk.minhascontas.ui.theme.MinhasContasTheme
 import com.msk.minhascontas.utils.AjustesUtils
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.Calendar
 
-class PesquisaContas : AppCompatActivity() {
+class PesquisaContas : ComponentActivity() {
 
     private var nrPagina = 0
 
@@ -56,25 +58,48 @@ class PesquisaContas : AppCompatActivity() {
         setContent {
             val windowSizeClass = calculateWindowSizeClass(this)
             val isTablet = windowSizeClass.widthSizeClass != WindowWidthSizeClass.Compact
-            var editingAccountId by remember { mutableStateOf<Long?>(null) }
+            var editingAccountIds by remember { mutableStateOf<List<Long>?>(null) }
+            val pesquisaViewModel: PesquisaViewModel = viewModel()
+            val scope = rememberCoroutineScope()
 
             MinhasContasTheme {
                 Box(modifier = Modifier.fillMaxSize()) {
                     PesquisaScreen(
+                        viewModel = pesquisaViewModel,
                         onBack = {
                             RetornaPosicaoParaSincronizacao()
                             finish()
                         },
-                        onEditConta = { id ->
-                            if (isTablet) {
-                                editingAccountId = id
-                            } else {
-                                val nova = Bundle()
-                                nova.putLong("id", id)
-                                val app = Intent("com.msk.minhascontas.EDITACONTA")
-                                app.putExtras(nova)
-                                startActivityForResult(app, 1)
+                        onEditConta = { ids ->
+                            scope.launch {
+                                val firstConta = if (ids.isNotEmpty()) pesquisaViewModel.getConta(ids[0]) else null
+                                if (firstConta?.isCoach() == true) {
+                                    val intent = Intent(this@PesquisaContas, PlanoFinanceiroActivity::class.java).apply {
+                                        putExtra("metaId", firstConta.codigo)
+                                    }
+                                    startActivity(intent)
+                                } else {
+                                    if (isTablet) {
+                                        editingAccountIds = ids
+                                    } else {
+                                        val nova = Bundle()
+                                        if (ids.size == 1) {
+                                            nova.putLong("id", ids[0])
+                                        } else {
+                                            nova.putLongArray("ids", ids.toLongArray())
+                                        }
+                                        val app = Intent("com.msk.minhascontas.EDITACONTA")
+                                        app.putExtras(nova)
+                                        startActivityForResult(app, 1)
+                                    }
+                                }
                             }
+                        },
+                        onCoachClick = { metaId ->
+                            val intent = Intent(this@PesquisaContas, PlanoFinanceiroActivity::class.java).apply {
+                                putExtra("metaId", metaId)
+                            }
+                            startActivity(intent)
                         },
                         onLembrete = { conta ->
                             createCalendarReminder(conta)
@@ -82,13 +107,13 @@ class PesquisaContas : AppCompatActivity() {
                     )
 
                     // Overlay de Edição para Tablet
-                    if (isTablet && editingAccountId != null) {
-                        BackHandler { editingAccountId = null }
+                    if (isTablet && editingAccountIds != null) {
+                        BackHandler { editingAccountIds = null }
                         Box(
                             modifier = Modifier
                                 .fillMaxSize()
                                 .background(Color.Black.copy(alpha = 0.32f))
-                                .clickable { editingAccountId = null },
+                                .clickable { editingAccountIds = null },
                             contentAlignment = Alignment.CenterEnd
                         ) {
                             Surface(
@@ -99,18 +124,18 @@ class PesquisaContas : AppCompatActivity() {
                                 tonalElevation = 8.dp,
                                 shadowElevation = 16.dp
                             ) {
-                                val editarViewModel: com.msk.minhascontas.viewmodel.EditarContaViewModel = viewModel()
-                                LaunchedEffect(editingAccountId) { 
-                                    editingAccountId?.let { editarViewModel.loadConta(it) } 
+                                val editarViewModel: EditarContaViewModel = viewModel()
+                                LaunchedEffect(editingAccountIds) { 
+                                    editingAccountIds?.let { editarViewModel.loadContas(it) } 
                                 }
                                 
                                 EditarContaScreen(
                                     viewModel = editarViewModel,
                                     onComplete = { success ->
-                                        editingAccountId = null
+                                        editingAccountIds = null
                                         // A lista na PesquisaScreen deve atualizar via Flow do DB
                                     },
-                                    onCancel = { editingAccountId = null }
+                                    onCancel = { editingAccountIds = null }
                                 )
                             }
                         }
@@ -122,15 +147,11 @@ class PesquisaContas : AppCompatActivity() {
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        // O Compose Screen reage automaticamente a mudanças no banco de dados
-        // via Flow no ViewModel, então não precisamos recarregar nada manualmente aqui
-        // se a edição/exclusão for feita corretamente no repositório.
     }
 
     override fun onResume() {
         super.onResume()
         AjustesUtils.checkPendingUpdates(this) {
-            // Atualização automática via Flow no ViewModel do Compose
         }
     }
 

@@ -12,7 +12,7 @@ import android.widget.RemoteViews
 import androidx.core.content.ContextCompat
 import com.msk.minhascontas.MinhasContas
 import com.msk.minhascontas.R
-import com.msk.minhascontas.db.CriarConta
+import com.msk.minhascontas.features.contas.CriarConta
 import com.msk.minhascontas.features.listas.PesquisaContas
 
 class AddContaWidgetProvider : AppWidgetProvider() {

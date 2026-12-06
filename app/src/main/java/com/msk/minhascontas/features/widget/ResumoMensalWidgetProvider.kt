@@ -13,8 +13,11 @@ import androidx.core.content.ContextCompat
 import com.msk.minhascontas.MinhasContas
 import com.msk.minhascontas.R
 import com.msk.minhascontas.db.ContasRepository
-import com.msk.minhascontas.db.CriarConta
+import com.msk.minhascontas.features.contas.CriarConta
 import com.msk.minhascontas.features.listas.PesquisaContas
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import java.text.NumberFormat
 import java.util.*
 
@@ -66,43 +69,45 @@ class ResumoMensalWidgetProvider : AppWidgetProvider() {
 
         val repository = ContasRepository.getInstance(context)
         
-        val totalReceita = repository.calcularTotalMensal(mes, ano, 1, null)
-        val totalDespesa = repository.calcularTotalMensal(mes, ano, 0, null)
-        val totalAplicacao = repository.calcularTotalMensal(mes, ano, 2, null)
-        val saldo = totalReceita - totalDespesa
+        CoroutineScope(Dispatchers.IO).launch {
+            val totalReceita = repository.calcularTotalMensal(mes, ano, 1, null)
+            val totalDespesa = repository.calcularTotalMensal(mes, ano, 0, null)
+            val totalAplicacao = repository.calcularTotalMensal(mes, ano, 2, null)
+            val saldo = totalReceita - totalDespesa
 
-        val currencyFormat = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
-        val meses = context.resources.getStringArray(R.array.MesesDoAno)
-        val mesNome = if (mes > 0 && mes <= meses.size) meses[mes - 1] else ""
-        
-        views.setTextViewText(R.id.tvWidgetTitulo, if (minWidth < 200) mesNome else "$mesNome $ano")
-        
-        views.setTextViewText(R.id.tvValorReceitas, currencyFormat.format(totalReceita))
-        views.setTextViewText(R.id.tvValorDespesas, currencyFormat.format(totalDespesa))
-        views.setTextViewText(R.id.tvValorAplicacoes, currencyFormat.format(totalAplicacao))
-        views.setTextViewText(R.id.tvValorSaldoAtual, currencyFormat.format(saldo))
+            val currencyFormat = NumberFormat.getCurrencyInstance(Locale("pt", "BR"))
+            val meses = context.resources.getStringArray(R.array.MesesDoAno)
+            val mesNome = if (mes > 0 && mes <= meses.size) meses[mes - 1] else ""
+            
+            views.setTextViewText(R.id.tvWidgetTitulo, if (minWidth < 200) mesNome else "$mesNome $ano")
+            
+            views.setTextViewText(R.id.tvValorReceitas, currencyFormat.format(totalReceita))
+            views.setTextViewText(R.id.tvValorDespesas, currencyFormat.format(totalDespesa))
+            views.setTextViewText(R.id.tvValorAplicacoes, currencyFormat.format(totalAplicacao))
+            views.setTextViewText(R.id.tvValorSaldoAtual, currencyFormat.format(saldo))
 
-        // Cor dos Ícones: Branco (on_primary) para contrastar com o fundo Verde (primary)
-        val onPrimaryColor = ContextCompat.getColor(context, R.color.on_primary)
-        views.setInt(R.id.ibAdicionaConta, "setColorFilter", onPrimaryColor)
-        views.setInt(R.id.ibPesquisaConta, "setColorFilter", onPrimaryColor)
+            // Cor dos Ícones: Branco (on_primary) para contrastar com o fundo Verde (primary)
+            val onPrimaryColor = ContextCompat.getColor(context, R.color.on_primary)
+            views.setInt(R.id.ibAdicionaConta, "setColorFilter", onPrimaryColor)
+            views.setInt(R.id.ibPesquisaConta, "setColorFilter", onPrimaryColor)
 
-        // Intents
-        val flag = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            // Intents
+            val flag = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
 
-        val intentApp = Intent(context, MinhasContas::class.java)
-        views.setOnClickPendingIntent(R.id.tvAbreAplicativo, 
-            PendingIntent.getActivity(context, appWidgetId + 101, intentApp, flag))
+            val intentApp = Intent(context, MinhasContas::class.java)
+            views.setOnClickPendingIntent(R.id.tvAbreAplicativo, 
+                PendingIntent.getActivity(context, appWidgetId + 101, intentApp, flag))
 
-        val intentAdd = Intent(context, CriarConta::class.java)
-        views.setOnClickPendingIntent(R.id.ibAdicionaConta, 
-            PendingIntent.getActivity(context, appWidgetId + 201, intentAdd, flag))
+            val intentAdd = Intent(context, CriarConta::class.java)
+            views.setOnClickPendingIntent(R.id.ibAdicionaConta, 
+                PendingIntent.getActivity(context, appWidgetId + 201, intentAdd, flag))
 
-        val intentSearch = Intent(context, PesquisaContas::class.java)
-        views.setOnClickPendingIntent(R.id.ibPesquisaConta, 
-            PendingIntent.getActivity(context, appWidgetId + 501, intentSearch, flag))
+            val intentSearch = Intent(context, PesquisaContas::class.java)
+            views.setOnClickPendingIntent(R.id.ibPesquisaConta, 
+                PendingIntent.getActivity(context, appWidgetId + 501, intentSearch, flag))
 
-        appWidgetManager.updateAppWidget(appWidgetId, views)
+            appWidgetManager.updateAppWidget(appWidgetId, views)
+        }
     }
 
     override fun onReceive(context: Context, intent: Intent) {
