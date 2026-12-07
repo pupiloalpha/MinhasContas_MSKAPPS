@@ -4,8 +4,7 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
     alias(libs.plugins.compose.compiler)
-    alias(libs.plugins.google.services)
-    id 'kotlin-kapt'
+    alias(libs.plugins.ksp)
     id 'kotlin-parcelize'
 }
 
@@ -22,11 +21,16 @@ android {
     defaultConfig {
         applicationId "com.msk.minhascontas"
         minSdk = 26
-        targetSdk = 35
-        versionCode 1430901
-        versionName "3.9.1"
+        targetSdk = 37
+        versionCode 14031108
+        versionName "3.11.8"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+
+        // Código para gerar e embutir os símbolos nativos no AAB
+        ndk {
+            debugSymbolLevel 'full'
+        }
 
         // Define a chave da API do Gemini a partir do local.properties
         buildConfigField "String", "GEMINI_API_KEY", "\"${localProperties.getProperty('gemini.api.key')}\""
@@ -37,10 +41,7 @@ android {
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-
-            ndk {
-                debugSymbolLevel 'SYMBOL_TABLE'
-            }
+            signingConfig signingConfigs.debug
         }
     }
 
@@ -67,6 +68,7 @@ dependencies {
     implementation libs.gridlayout
     implementation libs.core.ktx
     implementation libs.lifecycle.runtime.ktx
+    implementation libs.lifecycle.process
     implementation libs.lifecycle.viewmodel.ktx
     implementation libs.lifecycle.viewmodel.compose
     testImplementation libs.junit
@@ -87,21 +89,14 @@ dependencies {
     implementation libs.generativeai
     implementation libs.room.runtime
     implementation libs.room.ktx
-    kapt libs.room.compiler
-    kapt libs.kotlin.metadata
-    implementation platform(libs.firebase.bom)
-    implementation libs.firebase.auth
-    implementation libs.play.services.auth
-    implementation libs.androidx.credentials
-    implementation libs.androidx.credentials.play.services.auth
-    implementation libs.googleid
-    implementation libs.firebase.firestore
+    ksp libs.room.compiler
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
     implementation(libs.androidx.ui.graphics)
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material3.windowsizeclass)
+    implementation(libs.androidx.core.splashscreen)
     implementation(libs.androidx.adaptive)
     implementation(libs.androidx.adaptive.layout)
     implementation(libs.androidx.adaptive.navigation)
