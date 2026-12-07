@@ -1,20 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
     <string name="app_name">Mis Cuentas</string>
-    <string name="sobre">La aplicación Mis Cuentas fue creada para facilitar su control financiero de forma práctica y segura.\n\n
-Funcionalidades Principales:\n
-• Gestión completa de ingresos, gastos, ahorros e inversiones.\n
-• Visualización flexible mediante resúmenes (mensual/diario) y gráficos comparativos.\n
-• Soporte para pagos a plazos y repeticiones automáticas.\n
-• Importación inteligente de datos vía Excel y extractos bancarios en PDF (Itaú, BB e Inter).\n
-• Exportación de informes detallados a formato Excel.\n
-• Seguridad con acceso protegido por contraseña y recuperación mediante pregunta secreta.\n
-• Copia de seguridad y restauración flexibles (manual o automática) para la protección de datos.\n
-• Integración con el calendario para recordatorios de vencimiento.\n\n
-Desarrollado por Paulo E S Mesquita con el apoyo de Flávia Borges.\n\n
-Versión: %1$s\n\n
-Contacto: mskapps.brazil@gmail.com</string>
+    <string name="sobre_app"><![CDATA[La aplicación <b>Mis Cuentas</b> fue creada para facilitar el control de sus finanzas personales de manera práctica y segura.<br><br>
+
+<b>Metodología 50-30-20</b><br>
+Una pauta financiera práctica para organizar su presupuesto:<br>
+• <b>50&#37; Necesidades Básicas:</b> Gastos esenciales de las categorías <i>Educación, Vivienda, Salud y Transporte</i>.<br>
+• <b>30&#37; Deseos (Estilo de Vida):</b> Gastos personales de las categorías <i>Alimentación, Ocio, Vestimenta y Otros</i>.<br>
+• <b>20&#37; Inversiones/Deudas:</b> Aportes financieros, ahorros y gastos dirigidos a <i>Inversiones/Deudas</i>.<br><br>
+
+<h3> Gestión Inteligente</h3>
+• <b>Ingresos y Gastos:</b> Registre sus cuentas con fechas, categorías y tipos (Fija, Variable, etc.).<br>
+• <b>Cuotas y Repeticiones:</b> Cree cuotas mensuales o repeticiones automáticas con un solo clic.<br>
+• <b>Pago Automático:</b> En el menú de Ajustes, configure para considerar las cuentas pagadas automáticamente en la fecha de vencimiento.<br>
+• <b>Notificaciones:</b> Habilite la importación mediante notificaciones para crear cuentas automáticamente a partir de alertas de aplicaciones bancarias.<br><br>
+
+<h3> Análisis y Planificación</h3>
+• <b>Resúmenes Flexibles:</b> Alterne entre resumen <b>Mensual</b> o <b>Diario</b>.<br>
+• <b>Planificación Financiera:</b> Establezca metas de gasto por categoría y realice un seguimiento de su progreso.<br>
+• <b>Saldo Acumulado:</b> Elija sumar el saldo del mes anterior para obtener una visión real de su patrimonio.<br>
+• <b>Consultoría con IA:</b> Reciba análisis automáticos basados en la regla 50/30/20 y consejos para ahorrar.<br><br>
+
+<h3> Importación y Movilidad</h3>
+• <b>Extractos en PDF:</b> Importe transacciones directamente desde extractos bancarios (Itaú, BB e Inter).<br>
+• <b>Hojas de Cálculo Excel:</b> Exporte el resumen anual a Excel o importe datos desde otros dispositivos.<br>
+• <b>Sincronización en la Nube:</b> Guarda tus datos en Google Drive y transfiérelos entre aplicaciones en varios dispositivos.<br><br>
+
+<h3>️ Protección de Datos</h3>
+• <b>Seguridad:</b> Active el acceso por contraseña y configure una <b>Pregunta Secreta</b> para la recuperación.<br>
+• <b>Copia de Seguridad Local:</b> Elija una carpeta segura para guardar copias de su base de datos.<br>
+• <b>Copia de Seguridad Automática:</b> Proteja sus datos generando una copia cada vez que se cierre la aplicación.<br><br>
+
+<b>Desarrollado por:</b> Paulo E S Mesquita con el apoyo de Flávia Borges.<br><br>
+<b>Contacto:</b> mskapps.brazil@gmail.com]]></string>
     <string name="dica_inicio">Aplicación creada para facilitar tu control financiero.</string>
     <string name="tela_inicial">No mostrar de nuevo</string>
     <string name="icone" translatable="false">icone</string>
@@ -29,7 +47,7 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="titulo_categoria">Elegir una categoría</string>
     <string name="titulo_editar">Modificar cuenta</string>
     <string name="titulo_resumo">Resumen mensual</string>
-    <string name="titulo_enviar">Enviar resumen mensual</string>
+    <string name="titulo_enviar">Enviar resumen</string>
     <string name="titulo_pesquisar">Buscar cuenta</string>
     <string name="titulo_filtro">Filtrar por tipo</string>
     <string name="titulo_grafico">Gráficos de las cuentas</string>
@@ -40,9 +58,9 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="titulo_acompanhamento_metas">Seguimiento de Metas</string>
     <string name="titulo_backup">Copia de Seguridad y Restauración Manual</string>
     <string name="importar_excel">Importación de Cuentas</string>
-    <string name="titulo_atencao">ATENCIÓN!</string>
+    <string name="titulo_atencao">¡ATENCIÓN!</string>
     <string name="titulo_permissao_negada">Permiso denegado</string>
-    <string name="dica_titulo_barra">ESPERE</string>
+    <string name="dica_titulo_barra">POR FAVOR ESPERE</string>
 
     <string name="cancelar">Cancelar</string>
     <string name="salvar">Guardar</string>
@@ -52,11 +70,31 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="confirmar">Confirmar</string>
     <string name="redefinir_senha">Restablecer Contraseña</string>
 
+    <string name="backup_detected_title">Copia de seguridad detectada</string>
+    <string name="backup_detected_msg">Hemos encontrado datos de una instalación anterior vinculada a su cuenta de Google. ¿Desea utilizar estos datos?\n\nAtención: Los datos de la nube pueden no estar actualizados al 100% o pueden estar incompletos.</string>
+    <string name="backup_detected_positive">Sí, mantener</string>
+    <string name="backup_detected_negative">Borrar e iniciar desde cero</string>
+    <string name="backup_detected_neutral">Importar de archivo</string>
+
+    <string name="pref_titulo_migracao">¿Cambio de teléfono?</string>
+    <string name="pref_descricao_migracao">Guía paso a paso para transferir sus datos de forma segura.</string>
+    <string name="migracao_dialog_titulo">¿Cómo cambiar de dispositivo?</string>
+    <string name="migracao_intro">Para migrar sus datos de forma segura entre teléfonos, siga estos pasos:</string>
+    <string name="migracao_step1_title">En el teléfono ANTIGUO</string>
+    <string name="migracao_step1_desc">Vaya a \'Elegir carpeta de respaldo\' y seleccione una carpeta segura (ej: Google Drive o almacenamiento local).</string>
+    <string name="migracao_step2_title">Ejecutar Copia</string>
+    <string name="migracao_step2_desc">Toque en \'Ejecutar copia de seguridad ahora\' para guardar todas las cuentas y configuraciones.</string>
+    <string name="migracao_step3_title">En el teléfono NUEVO</string>
+    <string name="migracao_step3_desc">Instale Minhas Contas y seleccione la MISMA carpeta de respaldo elegida anteriormente.</string>
+    <string name="migracao_step4_title">Restaurar Datos</string>
+    <string name="migracao_step4_desc">Toque en \'Ejecutar restauración ahora\'. ¡Listo! Sus datos estarán sincronizados.</string>
+    <string name="migracao_note">Este método manual garantiza 100% de precisión y evita la pérdida de historial financiero.</string>
+
+    <string name="excel_error_tip">💡 Consejo de Estructura de Excel:\nAsegúrese de que su hoja de cálculo contenga columnas como \'Nombre\', \'Valor\' y \'Fecha\'. Puede usar valores negativos para gastos, hojas separadas (Ingresos/Gastos) o una columna \'Tipo\'.</string>
 
     <string name="menu_ajustes">Configuración</string>
     <string name="menu_sobre">Acerca de</string>
     <string name="menu_ajuda">Aprende a usar</string>
-
 
     <string name="acesso">Acceso bloqueado por contraseña</string>
     <string name="senha">Contraseña de acceso</string>
@@ -71,12 +109,11 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="recuperacao_senha">Recuperación de Contraseña</string>
     <string name="dica_resposta_secreta">Escribe la respuesta a la pregunta de seguridad</string>
     <string name="nova_senha">Nueva Contraseña</string>
-    <string name="senha_redefinida_sucesso">Contraseña restablecida con éxito! Accede con tu nueva contraseña.</string>
+    <string name="senha_redefinida_sucesso">¡Contraseña restablecida con éxito! Accede con tu nueva contraseña.</string>
     <string name="erro_recuperacao_nao_configurada">El mecanismo de recuperación no fue configurado. Contacta al soporte.</string>
     <string name="erro_resposta_incorreta">Respuesta incorrecta. Intenta de nuevo.</string>
     <string name="erro_senha_vazia">La nueva contraseña no puede estar vacía.</string>
     <string name="resposta_definida">Respuesta Secreta Definida</string>
-
 
     <string name="dica_grafico">Elige un gráfico</string>
     <string name="dica_spinner">Elige un tipo</string>
@@ -94,7 +131,6 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="dica_vencimento">Día</string>
     <string name="dica_vazio">Ninguna cuenta creada</string>
     <string name="dica_pesquisa">Ninguna cuenta encontrada</string>
-
 
     <string name="dica_receita">Ingreso</string>
     <string name="dica_despesa">Gasto</string>
@@ -117,14 +153,13 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="dica_vestuario">Vestuario</string>
     <string name="dica_outros">Otros</string>
 
-
-    <string name="dica_resumo">RESUMEN CUENTAS</string>
+    <string name="dica_resumo">RESUMEN DE CUENTAS</string>
     <string name="dica_altera">MODIFICAR CUENTA</string>
     <string name="linha_receita">INGRESOS</string>
-    <string name="linha_aplicacoes">APLICACIONES</string>
+    <string name="linha_aplicacoes">INVERSIONES</string>
     <string name="linha_poupanca">Ahorros</string>
     <string name="linha_previdencia">Previsión</string>
-    <string name="linha_fundos">Inversiones</string>
+    <string name="linha_fundos">Fondos</string>
     <string name="linha_despesa">GASTOS</string>
     <string name="linha_despFixa">Gastos fijos</string>
     <string name="linha_despVar">Gastos variables</string>
@@ -142,42 +177,56 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="resumo_recebidas">Ingresos recibidos</string>
     <string name="resumo_areceber">Ingresos por recibir</string>
 
-
-    <string name="dica_grafico_aplicacoes">Comparativo de aplicaciones</string>
+    <string name="dica_grafico_aplicacoes">Comparativo de inversiones</string>
     <string name="dica_grafico_despesas">Comparativo de gastos</string>
     <string name="dica_grafico_contas">Comparativo de cuentas</string>
     <string name="dica_grafico_pagamentos">Comparativo de pagos</string>
     <string name="dica_grafico_receitas">Comparativo de ingresos</string>
+    <string name="grafico_balanco_bruto_titulo">Balance Bruto Mensual</string>
+    <string name="grafico_label_receitas">Ingresos</string>
+    <string name="grafico_label_despesas">Gastos</string>
+    <string name="grafico_label_aplicacoes">Inversiones</string>
+    <string name="grafico_taxa_poupanca_titulo">Tasa de Aporte y Ahorro</string>
+    <string name="grafico_meta_poupanca">Meta de Ahorro</string>
+    <string name="grafico_taxa_alcancada">Tasa Alcanzada</string>
+    <string name="grafico_meta_recomendada">Meta Recomendada (20%)</string>
+    <string name="grafico_realizado_mes">Logrado en el Mes</string>
+    <string name="grafico_legend_ideal">Ideal</string>
+    <string name="grafico_legend_real">Real</string>
+    <string name="grafico_legend_limite">Límite</string>
+    <string name="grafico_legend_media">Promedio</string>
+    <string name="aba_geral">Resumen</string>
+    <string name="aba_detalhado">Detalles</string>
+    <string name="aba_diagnostico">Diagnóstico</string>
 
-
-    <string name="dica_evento">La cuenta %1$s vence hoy!</string>
+    <string name="dica_evento">¡La cuenta %1$s vence hoy!</string>
     <string name="dica_calendario">Valor %1$s\nEvento creado por la aplicación Mis Cuentas.</string>
-    <string name="dica_copia_bd">Copia realizada con éxito!</string>
-    <string name="erro_geral_bd">Error al leer cuentas para envío!</string>
-    <string name="dica_nenhuma_conta">Ninguna cuenta encontrada para el período seleccionado!</string>
-    <string name="dica_exclusao_bd">Todas las cuentas han sido eliminadas!</string>
-    <string name="dica_restaura_bd">Restauración realizada con éxito!</string>
-    <string name="dica_saldo_zero">Gastaste todos tus ingresos</string>
+    <string name="dica_copia_bd">¡Copia realizada con éxito!</string>
+    <string name="erro_geral_bd">¡Error al leer cuentas para envío!</string>
+    <string name="dica_nenhuma_conta">¡Ninguna cuenta encontrada para el período seleccionado!</string>
+    <string name="dica_exclusao_bd">¡Todas las cuentas han sido eliminadas!</string>
+    <string name="dica_restaura_bd">¡Restauración realizada con éxito!</string>
+    <string name="dica_saldo_zero">Gastaste todos tus ingresos.</string>
     <string name="erro_valor_invalido">Valor en formato incorrecto.</string>
-    <string name="dica_saldo_maior">Gastaste parte de tus ingresos</string>
-    <string name="dica_saldo_menor">Gastaste más que el total de tus ingresos</string>
-    <string name="dica_conta_criada">Cuenta %1$s creada con éxito!</string>
-    <string name="dica_conta_alterada">Cuenta %1$s modificada con éxito!</string>
-    <string name="dica_conta_excluida">Cuenta %1$s eliminada!</string>
-    <string name="dica_copia_bd_prefs">Copia de Seguridad de la Base de Datos y Preferencias creada con éxito!</string>
-    <string name="dica_restaura_bd_prefs">Base de Datos y Preferencias restauradas con éxito! Por favor, reinicia la aplicación.</string>
+    <string name="dica_saldo_maior">Gastaste parte de tus ingresos.</string>
+    <string name="dica_saldo_menor">Gastaste más que el total de tus ingresos.</string>
+    <string name="dica_conta_criada">¡Cuenta %1$s creada con éxito!</string>
+    <string name="dica_conta_alterada">¡Cuenta %1$s modificada con éxito!</string>
+    <string name="dica_conta_excluida">¡Cuenta %1$s eliminada!</string>
+    <string name="dica_copia_bd_prefs">¡Copia de seguridad de la base de datos y preferencias creada con éxito!</string>
+    <string name="dica_restaura_bd_prefs">¡Base de datos y preferencias restauradas con éxito! Por favor, reinicia la aplicación.</string>
     <string name="dica_restart_app">Por favor, reinicia la aplicación para que los cambios surtan efecto.</string>
-    <string name="dica_restaura_prefs">Preferences restored successfully!</string>
-    <string name="backup_complete">Copia de seguridad finalizada!</string>
-    <string name="export_success">Archivo Excel exportado con éxito!</string>
+    <string name="dica_restaura_prefs">¡Preferencias restauradas con éxito!</string>
+    <string name="backup_complete">¡Copia de seguridad finalizada!</string>
+    <string name="export_success">¡Archivo Excel exportado con éxito!</string>
     <string name="export_failed">Fallo al exportar el archivo Excel.</string>
     <string name="export_cancelled">Exportación de Excel cancelada.</string>
     <string name="dica_erro_importacao_cancelada">Importación cancelada por el usuario.</string>
     <string name="dica_importacao_vazia">Importación finalizada. El archivo Excel no contenía datos válidos.</string>
-    <string name="dica_importacao_sucesso">Importación finalizada! %d cuentas fueron insertadas en la base de datos.</string>
-    <string name="dica_erro_importacao_falhou">Fallo crítico al intentar importar los datos de Excel. Verifica el formato del archivo.</string>
-    <string name="dica_exporta_excel">Archivo en formato Excel creado con éxito!</string>
-    <string name="dica_erro_exporta_excel">No fue posible generar el archivo Excel!</string>
+    <string name="dica_importacao_sucesso">¡Importación finalizada! %d cuentas fueron insertadas en la base de datos.</string>
+    <string name="dica_erro_importacao_falhou">Error al importar datos. Consejo: Use columnas con «Nombre», «Valor» y «Fecha». Se aceptan signos (+/-), pestañas separadas por tipo o una columna de «Tipo».</string>
+    <string name="dica_exporta_excel">¡Archivo en formato Excel creado con éxito!</string>
+    <string name="dica_erro_exporta_excel">¡No fue posible generar el archivo Excel!</string>
     <string name="atencao">¡Atención!</string>
     <string name="msg_db_reset">Debido a un error en la actualización de la base de datos, tus datos han sido restablecidos a la configuración de fábrica. Lamentamos los inconvenientes. Puedes restaurar una copia de seguridad manual si tienes una.</string>
     <string name="dica_restaura_bd_titulo">Restauración Completada</string>
@@ -186,13 +235,12 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="dica_restart_app_titulo">Configuración Actualizada</string>
     <string name="dica_restart_app_message">La configuración de la aplicación ha sido actualizada.\n\nEs necesario reiniciar la aplicación para que los cambios se apliquen correctamente.</string>
 
-
     <string name="texto_despesa_saque">¿Desea crear un gasto con el valor de esta cuenta?</string>
     <string name="texto_exclui_tudo">¿Desea eliminar todas las cuentas?</string>
     <string name="dica_menu_ajustes">Opciones de ajuste</string>
     <string name="dica_menu_edicao">Opciones de edición</string>
     <string name="dica_menu_exclusao">Opciones de eliminación</string>
-    <string name="dica_texto_reinicio">ATENCIÓN!\nCierra y abre la aplicación para ver el resultado de tu configuración.</string>
+    <string name="dica_texto_reinicio">¡ATENCIÓN!\nCierra y abre la aplicación para ver el resultado de tu configuración.</string>
     <string name="dica_barra_progresso">Creando nuevas cuentas …</string>
     <string name="dica_barra_altera">Modificando las cuentas …</string>
     <string name="dica_barra_exporta">Exportando a Excel …</string>
@@ -206,7 +254,7 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="dica_erro_importacao_pdf_falhou">Error al importar los datos del PDF. Compruebe si el archivo es un extracto compatible.</string>
     <string name="titulo_criar_repeticoes">Creación de Repeticiones</string>
     <string name="msg_criando_repeticoes">Creando %1$d nuevas cuentas para la cuenta %2$s. Espere…</string>
-    <string name="dica_repeticoes_sucesso">%1$d repeticiones creadas con éxito!</string>
+    <string name="dica_repeticoes_sucesso">¡%1$d repeticiones creadas con éxito!</string>
     <string name="dica_repeticoes_parcial">%1$d de %2$d repeticiones fueron creadas con éxito, las demás fueron ignoradas.</string>
     <string name="dica_repeticoes_falha">Fallo al crear las repeticiones. Intenta de nuevo.</string>
     <string name="exportar_excel">Exportando Datos a Excel</string>
@@ -224,18 +272,17 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="title_select_directory">Elige un directorio</string>
     <string name="title_select_file">Elige un archivo (%s)</string>
     <string name="salvar_em">Guardar en</string>
-    <string name="msg_select_matching_file">Por favor, selecciona un archivo "%s".</string>
-
+    <string name="msg_select_matching_file">Por favor, selecciona un archivo «%s».</string>
 
     <string name="pref_categoria_geral_key" translatable="false">geral</string>
-    <string name="pref_titulo_geral">Ajuste General</string>
+    <string name="pref_titulo_geral">Ajustes Generales</string>
     <string name="pref_titulo_ordem">Elige el orden de las cuentas</string>
     <string name="pref_descricao_ordem">Elige el orden en el cual las cuentas serán listadas</string>
     <string name="pref_dialogo_ordem">Orden de las cuentas en la lista</string>
     <string name="pref_key_ordem" translatable="false">ordem</string>
     <string name="pref_titulo_pagamento">Pago automático</string>
     <string name="pref_descricao_autopagamento">Considerar cuentas pagadas en la fecha de vencimiento</string>
-    <string name="pref_descricao_editapagamento">El usuario debe informar el pago de la cuenta</string>
+    <string name="pref_descricao_editapagamento">El usuario debe confirmar el pago de la cuenta</string>
     <string name="pref_key_pagamento" translatable="false">pagamento</string>
     <string name="pref_titulo_resumo">Mostrar resumen mensual</string>
     <string name="pref_descricao_resumo_mensal">Muestra el resumen mensual de cuentas</string>
@@ -251,11 +298,11 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="pref_key_saldo" translatable="false">saldo</string>
 
     <string name="pref_titulo_aplicacao_acumulada">Acumular aplicaciones</string>
-    <string name="pref_descricao_aplicacao_acumulada_on">Suma o total invertido hasta el período actual</string>
+    <string name="pref_descricao_aplicacao_acumulada_on">Suma el total invertido hasta el período actual</string>
     <string name="pref_descricao_aplicacao_acumulada_off">Muestra solo inversiones del período</string>
     <string name="pref_key_aplicacao_acumulada" translatable="false">aplicacao_acumulada</string>
 
-    <string name="pref_categoria_seguranca_key">seguranca_key</string>
+    <string name="pref_categoria_seguranca_key" translatable="false">seguranca_key</string>
     <string name="dica_resposta_secreta_ajustes_summary">Toca para definir tu respuesta secreta de recuperación</string>
     <string name="pref_categoria_acesso_key" translatable="false">login</string>
     <string name="pref_titulo_categoria_acesso">Acceso por contraseña</string>
@@ -276,9 +323,9 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="pref_key_exportar" translatable="false">excel</string>
     <string name="pref_titulo_importar">Importar Datos (Excel)</string>
     <string name="pref_descricao_importar">Importa datos de cuentas de un archivo Excel (.xls) a la base de datos.</string>
-    <string name="pref_key_importar">pref_key_importar</string>
+    <string name="pref_key_importar" translatable="false">pref_key_importar</string>
     <string name="pref_titulo_importar_pdf">Importar Extracto (PDF)</string>
-    <string name="pref_descricao_importar_pdf">Extrae cuentas de extractos bancários en formato PDF.</string>
+    <string name="pref_descricao_importar_pdf">Extrae cuentas de extractos bancarios en formato PDF.</string>
     <string name="pref_key_importar_pdf" translatable="false">pref_key_importar_pdf</string>
     <string name="pref_titulo_importar_banco_antigo">Importar Backup Antiguo (.db)</string>
     <string name="pref_descricao_importar_banco_antigo">Recupera datos de un archivo de copia de seguridad .db de versiones anteriores</string>
@@ -374,37 +421,8 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="ajustes_salvos">¡Cambios guardados con éxito!</string>
     <string name="revertido_sucesso">¡Nombres restablecidos a los predeterminados!</string>
 
-    <!-- Sincronización en la Nube (Google) -->
-    <string name="pref_categoria_nuvem_key">nuvem_key</string>
-    <string name="pref_titulo_nuvem">Sincronización en la Nube</string>
-    <string name="pref_titulo_google_login">Conectar con Google</string>
-    <string name="pref_descricao_google_login">Sincroniza tus datos entre dispositivos con tu cuenta de Google</string>
-    <string name="pref_key_google_login">google_login</string>
-    <string name="default_web_client_id" translatable="false">172144765308-9b8rnovfp7dvv45ptsrq7h7ctu022cnq.apps.googleusercontent.com</string>
-    <string name="google_sign_in_success">¡Conectado con éxito!</string>
-    <string name="google_sign_in_error">Error al conectar con Google.</string>
-    <string name="google_sign_in_error_no_account">No se encontraron cuentas de Google en el dispositivo.</string>
-    <string name="pref_titulo_google_logout">Desconectar cuenta de Google</string>
-    <string name="pref_descricao_google_logout">Tu cuenta actual: %s</string>
-
-    <string name="msg_cloud_downloading">Descargando datos de la nube&#8230;</string>
-    <string name="msg_cloud_sync_success">Sincronización completada: %1$d nuevas cuentas.</string>
-    <string name="msg_cloud_download_error">Error al descargar datos de la nube.</string>
-    <string name="msg_syncing_cloud">Sincronizando datos con la nube&#8230;</string>
-    <string name="msg_uploading_data">Enviando datos&#8230;</string>
+    <!-- Nombre del archivo axportado -->
     <string name="export_filename_prefix">MisCuentas_Exportacion_</string>
-
-    <!-- Carga/Sincronización Manual -->
-    <string name="pref_titulo_google_upload">Enviar datos locales a la Nube</string>
-    <string name="pref_descricao_google_upload">Sube todas tus cuentas actuales a Google</string>
-    <string name="google_upload_confirm_title">¿Sincronizar con la Nube?</string>
-    <string name="google_upload_confirm_msg">Esto enviará todas las cuentas guardadas en este teléfono a tu cuenta de Google. ¿Deseas continuar?</string>
-    <string name="google_upload_success">¡Carga completada con éxito!</string>
-
-    <string name="pref_titulo_cloud_download">Descargar datos de la Nube</string>
-    <string name="pref_descricao_cloud_download">Recupera tus datos de Google si cambiaste de dispositivo</string>
-
-    <string name="sugerido_r_0_00_0">Sugerido: -- (0%)</string>
 
     <!-- IA Assistant -->
     <string name="ai_no_data">No se han encontrado datos para el análisis.</string>
@@ -430,7 +448,7 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="nav_dashboard">Gráficos</string>
     <string name="nav_contas">Cuentas</string>
     <string name="nav_metas">Metas</string>
-    <string name="nav_planejamento">Planos</string>
+    <string name="nav_planejamento">Planes</string>
 
     <!-- Coach Financeiro / Planejamento Estratégico -->
     <string name="coach_title_dashboard">Planificación Financiera</string>
@@ -467,7 +485,7 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="coach_monthly_contribution">Aporte Mensual</string>
     <string name="coach_above_free_limit">¡Por encima del límite libre!</string>
     <string name="coach_debt_interest">Tasa de Interés de la Deuda</string>
-    <string name="coach_monthly_yield">Rendimento Est. Mensual</string>
+    <string name="coach_monthly_yield">Rendimiento Est. Mensual</string>
     <string name="coach_percent_month">%% al mes</string>
     <string name="coach_impact_future">Impacto en tu Futuro</string>
     <string name="coach_months_count">%1$d meses</string>
@@ -492,31 +510,32 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="coach_diag_debt_found">Identificamos %1$s en cuotas. ¿Planificar liquidación?</string>
     <string name="coach_diag_no_investments">No se han encontrado inversiones. ¿Comenzamos su reserva?</string>
     <string name="coach_diag_btn_ai">Consultoría Completa con IA</string>
-    <string name="ai_prompt_diagnostico">Actúe como un Mentor Financiero. Analice estos datos REALES extraídos de la base de datos del usuario:\n\n%1$s\n\nOBJETIVO: Proporcionar un diagnóstico preciso y motivador.\n\nCONTENIDO DE LA RESPUESTA:\n1. Diagnóstico de Deudas: Comente sobre las cuotas de %2$s encontradas.\n2. Diagnóstico de Reservas: Comente sobre el patrimonio de %3$s y la falta o presencia de nuevas inversiones.\n3. Estrategia a Corto Plazo: Cómo optimizar el 20%% del presupuesto (%4$s).\n4. Proyección Futura: Muestre cómo estaría la vida financiera en 1 año siguiendo los consejos.\n\nFORMATO: HTML simplificado, amigable, centrado em dados REALES. Use &lt;h3&gt; para títulos.</string>
+    <string name="ai_prompt_diagnostico">Actúe como un Mentor Financiero. Analice estos datos REALES extraídos de la base de datos del usuario:\n\n%1$s\n\nOBJETIVO: Proporcionar un diagnóstico preciso y motivador.\n\nCONTENIDO DE LA RESPUESTA:\n1. Diagnóstico de Deudas: Comente sobre las cuotas de %2$s encontradas.\n2. Diagnóstico de Reservas: Comente sobre el patrimonio de %3$s y la falta o presencia de nuevas inversiones.\n3. Estrategia a Corto Plazo: Cómo optimizar el 20%% del presupuesto (%4$s).\n4. Proyección Futura: Muestre cómo estaría la vida financiera en 1 año siguiendo los consejos.\n\nFORMATO: HTML simplificado, amigable, centrado en datos REALES. Use &lt;h3&gt; para títulos.</string>
 
-    <!-- *************************************************************** -->
-    <!--                      ALERTAS Y NOTIFICACIONES                   -->
-    <!-- *************************************************************** -->
-    <string name="pref_categoria_alertas_key">alertas_notificacoes</string>
+    <!-- ALERTAS Y NOTIFICACIONES -->
+    <string name="pref_categoria_alertas_key" translatable="false">alertas_notificacoes</string>
     <string name="pref_titulo_alertas">Alertas y Notificaciones Internas</string>
-    <string name="pref_alert_vencimento_key">alert_vencimento</string>
+    <string name="pref_alert_vencimento_key" translatable="false">alert_vencimento</string>
     <string name="pref_alert_vencimento_titulo">Vencimiento de cuentas futuras</string>
     <string name="pref_alert_vencimento_desc">Alertar sobre cuentas que vencen en los próximos días</string>
-    <string name="pref_alert_limite_categoria_key">alert_limite_categoria</string>
+    <string name="pref_alert_limite_categoria_key" translatable="false">alert_limite_categoria</string>
     <string name="pref_alert_limite_categoria_titulo">Límites de categorías</string>
     <string name="pref_alert_limite_categoria_desc">Avisar cuando se supere el límite de gastos por categoría</string>
-    <string name="pref_alert_objetivo_plano_key">alert_objetivo_plano</string>
+    <string name="pref_alert_objetivo_plano_key" translatable="false">alert_objetivo_plano</string>
     <string name="pref_alert_objetivo_plano_titulo">Objetivos de planificación</string>
     <string name="pref_alert_objetivo_plano_desc">Notificar al alcanzar los objetivos financieros planificados</string>
-    <string name="pref_alert_receita_referencia_key">alert_receita_referencia</string>
+    <string name="pref_alert_receita_referencia_key" translatable="false">alert_receita_referencia</string>
     <string name="pref_alert_receita_referencia_titulo">Ingresos vs Límites</string>
     <string name="pref_alert_receita_referencia_desc">Alertar si el ingreso promedio es superior a los límites definidos</string>
-    <string name="pref_alert_despesa_receita_key">alert_despesa_receita</string>
+    <string name="pref_alert_despesa_receita_key" translatable="false">alert_despesa_receita</string>
     <string name="pref_alert_despesa_receita_titulo">Gastos vs Ingresos</string>
     <string name="pref_alert_despesa_receita_desc">Avisar cuando los gastos superen los ingresos del mes</string>
-    <string name="pref_alert_falta_aplicacao_key">alert_falta_aplicacao</string>
+    <string name="pref_alert_falta_aplicacao_key" translatable="false">alert_falta_aplicacao</string>
     <string name="pref_alert_falta_aplicacao_titulo">Falta de inversiones</string>
     <string name="pref_alert_falta_aplicacao_desc">Notificar ausencia de inversiones en el mes</string>
+    <string name="pref_alert_fim_serie_key" translatable="false">alert_fim_serie</string>
+    <string name="pref_alert_fim_serie_titulo">Fin de serie de cuentas</string>
+    <string name="pref_alert_fim_serie_desc">Notificar cuando una serie de cuentas llegue a su fin</string>
     <string name="titulo_notificacoes">Notificaciones</string>
     <string name="marcar_todas_lidas">Marcar todas como leídas</string>
     <string name="nenhuma_notificacao">Ninguna notificación nueva</string>
@@ -545,4 +564,67 @@ Contacto: mskapps.brazil@gmail.com</string>
     <string name="mais_vezes_ate">(%1$d veces más hasta %2$s)</string>
     <string name="erro_abrir_gemini">Error al abrir Gemini</string>
     <string name="ai_prompt_clipboard">Prompt de IA</string>
+
+    <!-- Edición en Masa -->
+    <string name="valores_diversos">Varios valores</string>
+    <string name="confirmacao_edicao_massa_titulo">Confirmar Edición en Masa</string>
+    <string name="confirmacao_edicao_massa_mensagem">Estás a punto de cambiar %1$d campos en %2$d cuentas. Esta acción no se puede deshacer automáticamente de forma individual. ¿Deseas continuar?</string>
+    <string name="campos_alterados">Campos que se cambiarán:</string>
+
+    <!-- Vista Previa de Importación de PDF -->
+    <string name="import_preview_title">Vista Previa de Importación</string>
+    <string name="import_summary_card_title">Resumen del Estado de Cuenta</string>
+    <string name="import_type_label">Tipo:</string>
+    <string name="import_period_label">Periodo:</string>
+    <string name="import_records_found">%d registros identificados</string>
+    <string name="import_review_alert">%d elementos necesitan revisión</string>
+    <string name="import_review_btn">Revisar Elementos</string>
+    <string name="import_confirm_btn">Importar Todo</string>
+    <string name="import_ignore_btn">Ignorar y Cancelar</string>
+    <string name="import_parcelas_label">Identificar Cuotas</string>
+    <string name="import_parcelas_desc">¿Generar las próximas cuotas para compras con tarjeta?</string>
+    <string name="import_review_screen_title">Revisar Elementos Problemáticos</string>
+    <string name="import_edit_placeholder">Editar nombre&#8230;</string>
+    <string name="import_reason_short">Nombre muy corto</string>
+    <string name="import_reason_generic">Descripción genérica</string>
+    <string name="import_reason_numbers">Demasiados números</string>
+
+    <string name="dica_erro_importacao_excel_falhou">Error al leer el archivo Excel. Verifique si contiene las columnas «Nombre», «Valor» y «Fecha».\n\nConsejo: Puede usar valores negativos para gastos, pestañas separadas (Ingresos/Gastos) o una columna de «Tipo».</string>
+    <string name="import_analyzing">Analizando registros y verificando duplicados…</string>
+    <string name="import_duplicate_warning">Atención: %d registros parecen ya existir en la base de datos. ¿Desea continuar?</string>
+    <string name="import_ready">Procesamiento completado. %d registros listos para revisión.</string>
+    <string name="import_no_records">No se encontraron registros válidos. Verifique si los encabezados de las columnas están en la primera fila y si los datos están completos.</string>
+    <string name="import_step_reading">1. Leyendo archivo…</string>
+    <string name="import_step_analyzing">2. Verificando duplicados…</string>
+    <string name="import_step_ready">3. ¡Listo para revisión!</string>
+    <string name="limpar_banco_antes">¿Limpiar la base de datos antes de importar?</string>
+    <string name="erro_desconhecido">Error desconocido</string>
+    <string name="import_original_text">Orig: %s</string>
+    <string name="import_reason_suspicious">Descripción imprecisa o no categorizada</string>
+    <string name="import_reason_truncated">Descripción truncada/imprecisa</string>
+    <string name="import_reason_no_category">No categorizado automáticamente</string>
+    <string name="import_type_spreadsheet">Planilla</string>
+    <string name="import_type_fatura">Factura de Tarjeta</string>
+    <string name="import_type_extrato">Estado de Cuenta</string>
+
+    <string name="label_mes">Mes</string>
+    <string name="label_ano">Año</string>
+    <string name="currency_prefix">$ </string>
+    <string name="share_footer">Generado por Mis Cuentas</string>
+    <string name="share_list_detailed">Lista detallada de cuentas</string>
+
+    <string name="simular_aporte_interativo">Simular Aportación Mensual Interactiva</string>
+    <string name="curva_amortizacao">Curva de Amortización</string>
+    <string name="curva_crescimento_patrimonial">Curva de Crecimiento Patrimonial</string>
+    <string name="juros_pagos">Intereses Pagados</string>
+    <string name="rendimento_estimado">Rendimiento Estimado</string>
+    <string name="minha_meta_padrao">Mi Objetivo</string>
+
+    <string name="diagnostico_financeiro_titulo">Diagnóstico Financiero</string>
+    <string name="essenciais_altos">Costos esenciales altos: %1$s (%2$s de los ingresos). Considere renegociar los gastos fijos.</string>
+    <string name="investimento_baixo">Inversión baja: %1$s (%2$s de los ingresos). Intente priorizar el aporte del %3$s para su futuro.</string>
+    <string name="estilo_vida_alto">Gastos prescindibles elevados: %1$s (%2$s de los ingresos). Aquí es donde se encuentra su mayor potencial de ahorro.</string>
+    <string name="equilibrado_exemplar">¡Salud financiera ejemplar! Mantiene los gastos esenciales en %1$s e invierte el %2$s</string>
+    <string name="excelente_poupanca">¡Excelente tasa de ahorro! Ha guardado %1$s, muy por encima de la recomendación.</string>
+    <string name="equilibrado">Su presupuesto está equilibrado, manteniendo %1$s en esenciales y %2$s en deseos.</string>
 </resources>

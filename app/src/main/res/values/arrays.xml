@@ -5,11 +5,13 @@
         <item>Receita simples</item>
         <item>Banco</item>
         <item>Carteira</item>
+        <item>Outras receitas</item>
     </string-array>
     <string-array name="TipoAplicacao">
         <item>Ações e fundos</item>
         <item>Poupança</item>
         <item>Previdência privada</item>
+        <item>Outras aplicações</item>
     </string-array>
     <string-array name="TipoDespesa">
         <item>Cartão de crédito</item>
@@ -21,6 +23,7 @@
         <item>Ações e fundos</item>
         <item>Poupança</item>
         <item>Previdência privada</item>
+        <item>Outras aplicações</item>
         <item>Todas as aplicações</item>
     </string-array>
     <string-array name="FiltroDespesa">
@@ -36,6 +39,7 @@
         <item>Receita simples</item>
         <item>Banco</item>
         <item>Carteira</item>
+        <item>Outras receitas</item>
         <item>Receitas a receber</item>
         <item>Receitas recebidas</item>
         <item>Todas as receitas</item>

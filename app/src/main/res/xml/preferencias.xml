@@ -112,6 +112,11 @@
             android:key="@string/pref_alert_falta_aplicacao_key"
             android:summary="@string/pref_alert_falta_aplicacao_desc"
             android:title="@string/pref_alert_falta_aplicacao_titulo" />
+        <CheckBoxPreference
+            android:defaultValue="true"
+            android:key="@string/pref_alert_fim_serie_key"
+            android:summary="@string/pref_alert_fim_serie_desc"
+            android:title="@string/pref_alert_fim_serie_titulo" />
     </PreferenceCategory>
 
     <!-- CATEGORIA: SEGURANÇA E ACESSO -->
@@ -147,24 +152,6 @@
             android:summary="@string/dica_resposta_secreta_ajustes_summary"
             android:dialogTitle="@string/titulo_pergunta_secreta"
             android:inputType="textNoSuggestions" />
-    </PreferenceCategory>
-
-    <!-- CATEGORIA: SINCRONIZAÇÃO EM NUVEM -->
-    <PreferenceCategory
-        android:key="@string/pref_categoria_nuvem_key"
-        android:title="@string/pref_titulo_nuvem">
-        <Preference
-            android:key="@string/pref_key_google_login"
-            android:title="@string/pref_titulo_google_login"
-            android:summary="@string/pref_descricao_google_login" />
-        <Preference
-            android:key="sync_cloud_download"
-            android:title="Baixar dados da Nuvem"
-            android:summary="Recupera seus dados do Google se você trocou de aparelho" />
-        <Preference
-            android:key="sync_cloud_upload"
-            android:title="@string/pref_titulo_google_upload"
-            android:summary="@string/pref_descricao_google_upload" />
     </PreferenceCategory>
 
     <!-- CATEGORIA: BACKUP E RESTAURAÇÃO LOCAL -->

@@ -5,11 +5,13 @@
         <item>Simple Revenue</item>
         <item>Bank</item>
         <item>Wallet</item>
+        <item>Other Revenues</item>
     </string-array>
     <string-array name="TipoAplicacao">
         <item>Stocks and Funds</item>
         <item>Savings</item>
         <item>Private Pension</item>
+        <item>Other Applications</item>
     </string-array>
     <string-array name="TipoDespesa">
         <item>Credit Card</item>
@@ -21,6 +23,7 @@
         <item>Stocks and Funds</item>
         <item>Savings</item>
         <item>Private Pension</item>
+        <item>Other Applications</item>
         <item>All Applications</item>
     </string-array>
     <string-array name="FiltroDespesa">
@@ -36,6 +39,7 @@
         <item>Simple Revenue</item>
         <item>Bank</item>
         <item>Wallet</item>
+        <item>Other Revenues</item>
         <item>Revenues to Receive</item>
         <item>Received Revenues</item>
         <item>All Revenues</item>
@@ -112,11 +116,11 @@
         <item>Car</item>
         <item>Card</item>
         <item>Cell Phone</item>
-        <item>Utility Company CEMIG</item>
+        <item>Eletric Company</item>
         <item>Fuel</item>
         <item>Condominium</item>
         <item>Repair</item>
-        <item>Utility Company COPASA</item>
+        <item>Water Company</item>
         <item>Club</item>
         <item>Course</item>
         <item>Dentist</item>

@@ -58,6 +58,9 @@
     <color name="total_planejado_color">#FFFFFF</color>
 
     <!-- Old App Theme Colors - Mapped to new palette -->
+    <color name="azul">#0D233A</color>
+    <color name="verde">#0F2810</color>
+    <color name="vermelho">#331414</color>
     <color name="amarelo">#D4A359</color>
     <color name="branco">#E0F2F1</color>
     <color name="cinza">#9E9E9E</color>

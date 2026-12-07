@@ -5,11 +5,13 @@
         <item>Ingreso simple</item>
         <item>Banco</item>
         <item>Cartera</item>
+        <item>Otros ingresos</item>
     </string-array>
     <string-array name="TipoAplicacao">
         <item>Acciones y fondos</item>
         <item>Ahorro</item>
         <item>Previsión privada</item>
+        <item>Otras aplicaciones</item>
     </string-array>
     <string-array name="TipoDespesa">
         <item>Tarjeta de crédito</item>
@@ -21,6 +23,7 @@
         <item>Acciones y fondos</item>
         <item>Ahorro</item>
         <item>Previsión privada</item>
+        <item>Otras aplicaciones</item>
         <item>Todas las aplicaciones</item>
     </string-array>
     <string-array name="FiltroDespesa">
@@ -36,6 +39,7 @@
         <item>Ingreso simple</item>
         <item>Banco</item>
         <item>Cartera</item>
+        <item>Otros ingresos</item>
         <item>Ingresos por recibir</item>
         <item>Ingresos recibidos</item>
         <item>Todos los ingresos</item>

@@ -12,33 +12,34 @@
     <uses-permission android:name="android.permission.INTERNET" />
 
     <application
+        android:name=".MinhasContasApp"
         android:allowBackup="true"
         android:backupAgent="com.msk.minhascontas.utils.BackupAgent"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
         android:enableOnBackInvokedCallback="true"
         android:configChanges="orientation"
         android:requestLegacyExternalStorage="true"
-        android:fullBackupOnly="true"
-        android:icon="@mipmap/ic_launcher"
+        android:fullBackupOnly="false"
+        android:icon="@drawable/ic_launcher"
         android:label="@string/app_name"
         android:restoreAnyVersion="true"
         android:supportsRtl="true"
         android:theme="@style/Theme.MinhasContas"
         android:uiOptions="splitActionBarWhenNarrow">
+        <!-- Splash Screen Activity Removida -->
         <activity
-            android:name=".features.info.SplashScreen"
+            android:name=".MinhasContas"
             android:exported="true"
-            android:theme="@style/SplashScreen">
+            android:theme="@style/Theme.App.Starting"
+            android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
         <activity
-            android:name=".MinhasContas"
-            android:exported="false" />
-        <activity
-            android:name=".db.CriarConta"
+            android:name=".features.contas.CriarConta"
             android:exported="true"
             android:label="@string/titulo_criar">
             <intent-filter>
@@ -49,7 +50,7 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".db.EditarConta"
+            android:name=".features.contas.EditarConta"
             android:exported="true"
             android:label="@string/titulo_editar">
             <intent-filter>
@@ -89,15 +90,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".features.auth.LoginGoogle"
-            android:exported="false"
-            android:label="@string/pref_titulo_google_login" />
-        <activity
-            android:name=".features.planos.PersonalizarCategorias"
+            android:name=".features.metas.PersonalizarCategorias"
             android:exported="false"
             android:label="@string/titulo_personalizar_categorias" />
         <activity
-            android:name=".features.planos.PlanejamentoFinanceiro"
+            android:name=".features.metas.PlanejamentoFinanceiro"
             android:exported="false"
             android:label="@string/titulo_planejamento_financeiro" />
         <activity
@@ -111,7 +108,7 @@
             android:name=".features.graficos.PaginadorGraficos"
             android:exported="false" />
         <activity
-            android:name=".features.planos.PaginadorMetas"
+            android:name=".features.metas.PaginadorMetas"
             android:exported="false" />
 
         <meta-data

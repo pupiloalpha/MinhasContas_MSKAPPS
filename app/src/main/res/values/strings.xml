@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
-    <!-- *************************************************************** -->
-    <!--                   INFORMAÇÕES GERAIS DO APLICATIVO              -->
-    <!-- *************************************************************** -->
-
     <string name="app_name">Minhas Contas</string>
-    <string name="sobre"><![CDATA[O <b>Minhas Contas</b> é o seu gerenciador financeiro pessoal completo, projetado para oferecer controle total sobre sua vida financeira de forma simples e segura.<br><br>
+    <string name="sobre_app"><![CDATA[O <b>Minhas Contas</b> é o seu gerenciador financeiro pessoal completo, projetado para oferecer controle total sobre sua vida financeira de forma simples e segura.<br><br>
+
+<b>Metodologia 50-30-20</b><br>
+Uma diretriz financeira prática para organizar o seu orçamento:<br>
+• <b>50% Necessidades Básicas:</b> Gastos essenciais das categorias <i>Educação, Moradia, Saúde e Transporte</i>.<br>
+• <b>30% Desejos (Estilo de Vida):</b> Gastos pessoais das categorias <i>Alimentação, Lazer, Vestuário e Outros</i>.<br>
+• <b>20% Investimentos/Dívidas:</b> Aportes financeiros, poupança e gastos direcionados a <i>Investimentos/Dívidas</i>.<br><br>
 
 <h3> Gestão Inteligente</h3>
-• <b>Receitas e Despesas:</b> Cadastre suas contas com datas, categorias e tipos (Fixa, Variável, etc).<br>
+• <b>Receitas e Despesas:</b> Cadastre as suas contas com datas, categorias e tipos (Fixa, Variável, etc).<br>
 • <b>Parcelamentos e Repetições:</b> Crie parcelas mensais ou repetições automáticas com um clique.<br>
 • <b>Pagamento Automático:</b> No menu de Ajustes, configure para considerar contas pagas automaticamente na data de vencimento.<br>
 • <b>Notificações:</b> Habilite a importação via notificações para criar contas automaticamente a partir de alertas de apps bancários.<br><br>
@@ -23,18 +24,16 @@
 <h3> Importação e Mobilidade</h3>
 • <b>Extratos PDF:</b> Importe transações diretamente de extratos bancários (Itaú, BB e Inter).<br>
 • <b>Planilhas Excel:</b> Exporte o resumo anual para Excel ou importe dados de outros aparelhos.<br>
-• <b>Sincronização em Nuvem:</b> Conecte sua conta Google para manter seus dados seguros e sincronizados em múltiplos dispositivos.<br><br>
+• <b>Sincronização em Nuvem:</b> Salve os seus dados no Google Drive e transfira entre aplicativos de múltiplos dispositivos.<br><br>
 
 <h3>️ Proteção de Dados</h3>
 • <b>Segurança:</b> Ative o acesso por senha e configure uma <b>Pergunta Secreta</b> para recuperação.<br>
 • <b>Backup Local:</b> Escolha uma pasta segura para salvar cópias do seu banco de dados.<br>
 • <b>Backup Automático:</b> Proteja seus dados gerando uma cópia sempre que o aplicativo for fechado.<br><br>
 
-<b>Versão:</b> %1$s<br>
-<b>Desenvolvido por:</b> Paulo E S Mesquita<br>
-<b>Apoio:</b> Flávia Borges<br>
+<b>Desenvolvido por:</b> Paulo E S Mesquita com o apoio de Flávia Borges.<br><br>
 <b>Contato:</b> mskapps.brazil@gmail.com]]></string>
-    <string name="dica_inicio">Aplicativo criado para facilitar o seu controle financeiro.</string>
+    <string name="dica_inicio">Aplicativo criado para facilitar seu controle financeiro.</string>
     <string name="tela_inicial">Não mostrar novamente</string>
     <string name="icone" translatable="false">icone</string>
     <string name="data" translatable="false">00/00/2000</string>
@@ -43,16 +42,12 @@
     <string name="sem_nome">Sem Nome</string>
     <string name="permissao_negada">Permissão negada</string>
 
-    <!-- *************************************************************** -->
-    <!--                     TÍTULOS DE TELAS / DIÁLOGOS                 -->
-    <!-- *************************************************************** -->
-
-    <string name="titulo_coach">Planejamento Financeiro</string>
+    <string name="titulo_coach">Coach Financeiro</string>
     <string name="titulo_criar">Nova conta</string>
-    <string name="titulo_categoria">Escolha a categoria</string>
-    <string name="titulo_editar">Alterar conta</string>
+    <string name="titulo_categoria">Escolher categoria</string>
+    <string name="titulo_editar">Editar conta</string>
     <string name="titulo_resumo">Resumo mensal</string>
-    <string name="titulo_enviar">Enviar resumo mensal</string>
+    <string name="titulo_enviar">Enviar resumo</string>
     <string name="titulo_pesquisar">Pesquisar conta</string>
     <string name="titulo_filtro">Filtrar por tipo</string>
     <string name="titulo_grafico">Gráficos das contas</string>
@@ -60,16 +55,12 @@
     <string name="titulo_excluir">Excluir conta</string>
     <string name="titulo_despesa_saque">Criar despesa</string>
     <string name="titulo_exclui_tudo">Excluir todas as contas</string>
-    <string name="titulo_acompanhamento_metas">Metas Financeiras</string>
+    <string name="titulo_acompanhamento_metas">Acompanhamento de Metas</string>
     <string name="titulo_backup">Backup e Restauração Manual</string>
     <string name="importar_excel">Importação de Contas</string>
     <string name="titulo_atencao">ATENÇÃO!</string>
     <string name="titulo_permissao_negada">Permissão negada</string>
-    <string name="dica_titulo_barra">AGUARDE</string>
-
-    <!-- *************************************************************** -->
-    <!--                        BOTÕES E AÇÕES COMUNS                    -->
-    <!-- *************************************************************** -->
+    <string name="dica_titulo_barra">POR FAVOR AGUARDE</string>
 
     <string name="cancelar">Cancelar</string>
     <string name="salvar">Salvar</string>
@@ -79,43 +70,50 @@
     <string name="confirmar">Confirmar</string>
     <string name="redefinir_senha">Redefinir Senha</string>
 
+    <string name="backup_detected_title">Backup detectado</string>
+    <string name="backup_detected_msg">Encontramos dados de uma instalação anterior vinculados à sua conta do Google. Deseja utilizar estes dados?\n\nAtenção: Os dados da nuvem podem não estar 100%% atualizados ou estar incompletos.</string>
+    <string name="backup_detected_positive">Sim, manter</string>
+    <string name="backup_detected_negative">Apagar e começar do zero</string>
+    <string name="backup_detected_neutral">Importar do arquivo</string>
 
-    <!-- *************************************************************** -->
-    <!--                           MENU PRINCIPAL                        -->
-    <!-- *************************************************************** -->
+    <string name="pref_titulo_migracao">Trocou de celular?</string>
+    <string name="pref_descricao_migracao">Passo a passo para transferir os seus dados com segurança.</string>
+    <string name="migracao_dialog_titulo">Como trocar de aparelho?</string>
+    <string name="migracao_intro">Para migrar seus dados com segurança entre celulares, siga estas etapas:</string>
+    <string name="migracao_step1_title">No celular ANTIGO</string>
+    <string name="migracao_step1_desc">Vá em \'Escolher pasta de backup\' e selecione uma pasta segura (ex: Google Drive ou armazenamento local).</string>
+    <string name="migracao_step2_title">Executar Cópia</string>
+    <string name="migracao_step2_desc">Toque em \'Executar backup agora\' para salvar todas as contas e configurações.</string>
+    <string name="migracao_step3_title">No celular NOVO</string>
+    <string name="migracao_step3_desc">Instale o Minhas Contas e selecione a MESMA pasta de backup escolhida anteriormente.</string>
+    <string name="migracao_step4_title">Restaurar Dados</string>
+    <string name="migracao_step4_desc">Toque em \'Executar restauração agora\'. Pronto! Seus dados estarão sincronizados.</string>
+    <string name="migracao_note">Este método manual garante 100% de precisão e evita perda de histórico financeiro.</string>
+
+    <string name="excel_error_tip">💡 Dica de Estrutura do Excel:\nCertifique-se de que sua planilha contenha colunas como \'Nome\', \'Valor\' e \'Data\'. Você pode usar valores negativos para despesas, abas separadas (Receitas/Despesas) ou uma coluna \'Tipo\'.</string>
 
     <string name="menu_ajustes">Configurações</string>
     <string name="menu_sobre">Sobre</string>
-    <string name="menu_ajuda">Saiba como usar</string>
-
-
-    <!-- *************************************************************** -->
-    <!--                        SEGURANÇA E ACESSO                       -->
-    <!-- *************************************************************** -->
+    <string name="menu_ajuda">Como usar</string>
 
     <string name="acesso">Acesso bloqueado por senha</string>
     <string name="senha">Senha de acesso</string>
-    <string name="dica_senha">Mostrar senha</string>
+    <string name="dica_senha">Exibir senha</string>
     <string name="esqueci_senha">Esqueci minha senha</string>
     <string name="titulo_senha">Acesso negado</string>
     <string name="senha_errada">Senha incorreta.</string>
     <string name="titulo_acesso">Segurança e Acesso</string>
     <string name="titulo_pergunta_secreta">Pergunta Secreta</string>
     <string name="dica_resposta_secreta_ajustes">Digite sua resposta secreta</string>
-    <string name="alerta_seguranca_nao_configurada">Configure uma Pergunta Secreta nas Opções de Segurança para usar a recuperação de senha.</string>
+    <string name="alerta_seguranca_nao_configurada">Configure uma Pergunta Secreta nas Opções de Segurança para utilizar a recuperação de senha.</string>
     <string name="recuperacao_senha">Recuperação de Senha</string>
     <string name="dica_resposta_secreta">Digite a resposta para a pergunta de segurança</string>
     <string name="nova_senha">Nova Senha</string>
     <string name="senha_redefinida_sucesso">Senha redefinida com sucesso! Acesse com sua nova senha.</string>
-    <string name="erro_recuperacao_nao_configurada">O mecanismo de recuperação não foi configurado. Contate o suporte.</string>
+    <string name="erro_recuperacao_nao_configurada">O mecanismo de recuperação não foi configurado. Entre em contato com o suporte.</string>
     <string name="erro_resposta_incorreta">Resposta incorreta. Tente novamente.</string>
     <string name="erro_senha_vazia">A nova senha não pode ser vazia.</string>
     <string name="resposta_definida">Resposta Secreta Definida</string>
-
-
-    <!-- *************************************************************** -->
-    <!--                      ENTRADA DE DADOS E DICAS                   -->
-    <!-- *************************************************************** -->
 
     <string name="dica_grafico">Escolha um gráfico</string>
     <string name="dica_spinner">Escolha um tipo</string>
@@ -124,20 +122,15 @@
     <string name="dica_pesquisa_conta">Digite o nome da conta</string>
     <string name="dica_valor">Valor</string>
     <string name="dica_valor_juros">Valor juros %</string>
-    <string name="dica_valor_total">Parcelar valor</string>
+    <string name="dica_valor_total">Dividir valor</string>
     <string name="dica_dinheiro">%1$s</string>
     <string name="dica_cifrao"></string>
     <string name="dica_repete">Repetir conta</string>
-    <string name="dica_numero">Qtde</string>
+    <string name="dica_numero">Qtd</string>
     <string name="dica_juros">Inserir juros</string>
     <string name="dica_vencimento">Dia</string>
     <string name="dica_vazio">Nenhuma conta criada</string>
     <string name="dica_pesquisa">Nenhuma conta encontrada</string>
-
-
-    <!-- *************************************************************** -->
-    <!--                         TIPOS E CATEGORIAS                      -->
-    <!-- *************************************************************** -->
 
     <string name="dica_receita">Receita</string>
     <string name="dica_despesa">Despesa</string>
@@ -151,7 +144,6 @@
     <string name="dica_despesas">Todas as despesas</string>
     <string name="dica_aplicacoes">Todas as aplicações</string>
 
-    <!-- Categorias Específicas -->
     <string name="dica_alimentacao">Alimentação</string>
     <string name="dica_educacao">Educação</string>
     <string name="dica_lazer">Lazer</string>
@@ -161,18 +153,13 @@
     <string name="dica_vestuario">Vestuário</string>
     <string name="dica_outros">Outros</string>
 
-
-    <!-- *************************************************************** -->
-    <!--                    RESUMO MENSAL E SALDO                        -->
-    <!-- *************************************************************** -->
-
-    <string name="dica_resumo">RESUMO CONTAS</string>
-    <string name="dica_altera">ALTERA CONTA</string>
+    <string name="dica_resumo">RESUMO DAS CONTAS</string>
+    <string name="dica_altera">MODIFICAR CONTA</string>
     <string name="linha_receita">RECEITAS</string>
     <string name="linha_aplicacoes">APLICAÇÕES</string>
-    <string name="linha_poupanca">Poupanças</string>
+    <string name="linha_poupanca">Poupança</string>
     <string name="linha_previdencia">Previdência</string>
-    <string name="linha_fundos">Investimentos</string>
+    <string name="linha_fundos">Fundos</string>
     <string name="linha_despesa">DESPESAS</string>
     <string name="linha_despFixa">Despesas fixas</string>
     <string name="linha_despVar">Despesas variáveis</string>
@@ -182,156 +169,140 @@
     <string name="coluna_pagas">Contas\npagas</string>
     <string name="coluna_mes">Contas\ndo mês</string>
     <string name="planilha">RESUMO_%1$s</string>
-    <string name="resumo_mes_anterior">Saldo mês anterior</string>
-    <string name="resumo_saldo">Saldo mês atual</string>
+    <string name="resumo_mes_anterior">Saldo do mês anterior</string>
+    <string name="resumo_saldo">Saldo do mês atual</string>
     <string name="resumo_data" translatable="false">%1$s/%2$s/%3$s</string>
     <string name="resumo_pagas">Despesas pagas</string>
     <string name="resumo_faltam">Despesas a pagar</string>
     <string name="resumo_recebidas">Receitas recebidas</string>
     <string name="resumo_areceber">Receitas a receber</string>
 
-
-    <!-- *************************************************************** -->
-    <!--                             GRÁFICOS                            -->
-    <!-- *************************************************************** -->
-
     <string name="dica_grafico_aplicacoes">Comparativo de aplicações</string>
     <string name="dica_grafico_despesas">Comparativo de despesas</string>
     <string name="dica_grafico_contas">Comparativo de contas</string>
     <string name="dica_grafico_pagamentos">Comparativo de pagamentos</string>
     <string name="dica_grafico_receitas">Comparativo de receitas</string>
+    <string name="grafico_balanco_bruto_titulo">Balanço Bruto Mensal</string>
+    <string name="grafico_label_receitas">Receitas</string>
+    <string name="grafico_label_despesas">Despesas</string>
+    <string name="grafico_label_aplicacoes">Investimentos</string>
+    <string name="grafico_taxa_poupanca_titulo">Taxa de Aporte e Poupança</string>
+    <string name="grafico_meta_poupanca">Meta de Poupança</string>
+    <string name="grafico_taxa_alcancada">Taxa Alcançada</string>
+    <string name="grafico_meta_recomendada">Meta Recomendada (20%)</string>
+    <string name="grafico_realizado_mes">Realizado no Mês</string>
+    <string name="grafico_legend_ideal">Ideal</string>
+    <string name="grafico_legend_real">Real</string>
+    <string name="grafico_legend_limite">Limite</string>
+    <string name="grafico_legend_media">Média</string>
+    <string name="aba_geral">Resumo</string>
+    <string name="aba_detalhado">Detalhes</string>
+    <string name="aba_diagnostico">Diagnóstico</string>
 
-
-    <!-- *************************************************************** -->
-    <!--                    NOTIFICAÇÕES E FEEDBACKS                     -->
-    <!-- *************************************************************** -->
-
-    <string name="dica_evento">Conta %1$s vence hoje!</string>
+    <string name="dica_evento">A conta %1$s vence hoje!</string>
     <string name="dica_calendario">Valor %1$s\nEvento criado pelo aplicativo Minhas Contas.</string>
     <string name="dica_copia_bd">Cópia realizada com sucesso!</string>
     <string name="erro_geral_bd">Erro ao ler contas para envio!</string>
     <string name="dica_nenhuma_conta">Nenhuma conta encontrada para o período selecionado!</string>
     <string name="dica_exclusao_bd">Todas as contas foram excluídas!</string>
     <string name="dica_restaura_bd">Restauração realizada com sucesso!</string>
-    <string name="dica_saldo_zero">Você gastou todas as suas receitas</string>
-    <string name="erro_valor_invalido">Valor em formato incorreto.</string>
-    <string name="dica_saldo_maior">Você gastou parte de suas receitas</string>
-    <string name="dica_saldo_menor">Você gastou mais que o total de suas receitas</string>
+    <string name="dica_saldo_zero">Você gastou todas as suas receitas.</string>
+    <string name="erro_valor_invalido">Valor com formato incorreto.</string>
+    <string name="dica_saldo_maior">Você gastou parte das suas receitas.</string>
+    <string name="dica_saldo_menor">Você gastou mais do que o total de suas receitas.</string>
     <string name="dica_conta_criada">Conta %1$s criada com sucesso!</string>
-    <string name="dica_conta_alterada">Conta %1$s editada com sucesso!</string>
+    <string name="dica_conta_alterada">Conta %1$s alterada com sucesso!</string>
     <string name="dica_conta_excluida">Conta %1$s excluída!</string>
     <string name="dica_copia_bd_prefs">Backup do Banco de Dados e Preferências criado com sucesso!</string>
     <string name="dica_restaura_bd_prefs">Banco de Dados e Preferências restaurados com sucesso! Por favor, reinicie o aplicativo.</string>
-    <string name="dica_restart_app">Por favor, reinicie o aplicativo para que as mudanças tenham efeito.</string>
-    <string name="dica_restaura_prefs">Preferences restored successfully!</string>
+    <string name="dica_restart_app">Por favor, reinicie o aplicativo para que as alterações surtam efeito.</string>
+    <string name="dica_restaura_prefs">Preferências restauradas com sucesso!</string>
     <string name="backup_complete">Backup concluído!</string>
     <string name="export_success">Arquivo Excel exportado com sucesso!</string>
-    <string name="export_failed">Falha ao exportar arquivo Excel.</string>
-    <string name="export_cancelled">Exportação de Excel cancelada.</string>
+    <string name="export_failed">Falha ao exportar o arquivo Excel.</string>
+    <string name="export_cancelled">Exportação para Excel cancelada.</string>
     <string name="dica_erro_importacao_cancelada">Importação cancelada pelo usuário.</string>
     <string name="dica_importacao_vazia">Importação concluída. O arquivo Excel não continha dados válidos.</string>
-    <string name="dica_importacao_pdf_vazia">Importação concluída. O arquivo PDF não continha dados de transações compatíveis.</string>
     <string name="dica_importacao_sucesso">Importação concluída! %d contas foram inseridas no banco de dados.</string>
-    <string name="dica_erro_importacao_falhou">Falha crítica ao tentar importar os dados do Excel. Verifique o formato do arquivo.</string>
-    <string name="dica_exporta_excel">Arquivo em formato Excel criado com sucesso!</string>
+    <string name="dica_erro_importacao_falhou">Falha ao importar dados. Dica: Use colunas com "Nome", "Valor" e "Data". Aceitamos sinais (+/-), abas separadas por tipo ou uma coluna "Tipo".</string>
+    <string name="dica_exporta_excel">Arquivo no formato Excel criado com sucesso!</string>
     <string name="dica_erro_exporta_excel">Não foi possível gerar o arquivo Excel!</string>
     <string name="atencao">Atenção!</string>
-    <string name="msg_db_reset">Devido a um erro na atualização do banco de dados, seus dados foram resetados para as configurações de fábrica. Lamentamos o inconveniente. Você pode restaurar um backup manual se tiver um.</string>
+    <string name="msg_db_reset">Devido a um erro na atualização do banco de dados, seus dados foram redefinidos para os padrões de fábrica. Pedimos desculpas pelo inconveniente. Você pode restaurar um backup manual se possuir um.</string>
     <string name="dica_restaura_bd_titulo">Restauração Concluída</string>
-    <string name="dica_restaura_bd_completa">Banco de dados e preferências do usuário restaurados com sucesso.\n\nÉ necessário reiniciar o aplicativo para que as novas configurações e dados sejam aplicados corretamente.</string>
+    <string name="dica_restaura_bd_completa">O banco de dados e as preferências do usuário foram restaurados com sucesso.\n\nÉ necessário reiniciar o aplicativo para que as novas configurações e dados sejam aplicados corretamente.</string>
     <string name="reiniciar_agora">Reiniciar Agora</string>
     <string name="dica_restart_app_titulo">Configurações Atualizadas</string>
-    <string name="dica_restart_app_message">As configurações do aplicativo foram atualizadas.\n\nÉ necessário reiniciar o aplicativo para que as mudanças sejam aplicadas corretamente.</string>
-
-
-    <!-- *************************************************************** -->
-    <!--                      DIÁLOGOS E BARRA DE PROGRESSO              -->
-    <!-- *************************************************************** -->
+    <string name="dica_restart_app_message">As configurações do aplicativo foram atualizadas.\n\nÉ necessário reiniciar o aplicativo para que as modificações sejam aplicadas corretamente.</string>
 
     <string name="texto_despesa_saque">Deseja criar uma despesa com o valor desta conta?</string>
     <string name="texto_exclui_tudo">Deseja excluir todas as contas?</string>
     <string name="dica_menu_ajustes">Opções de ajuste</string>
     <string name="dica_menu_edicao">Opções de edição</string>
     <string name="dica_menu_exclusao">Opções de exclusão</string>
-    <string name="dica_texto_reinicio">ATENÇÃO!\nFeche e abra o aplicativo para visualizar o resultado de suas configurações.</string>
-    <string name="dica_barra_progresso">Criando novas contas …</string>
-    <string name="dica_barra_altera">Modificando as contas …</string>
-    <string name="dica_barra_exporta">Exportando para Excel …</string>
-    <string name="dica_barra_recupera">Recuperando as contas …</string>
-    <string name="dica_barra_exclui">Excluindo as contas …</string>
-    <string name="dica_atencao">Você deseja excluir as %1$s contas selecionadas?</string>
+    <string name="dica_texto_reinicio">ATENÇÃO!\nFeche e abra o aplicativo para visualizar o resultado das suas configurações.</string>
+    <string name="dica_barra_progresso">Criando novas contas…</string>
+    <string name="dica_barra_altera">Alterando as contas…</string>
+    <string name="dica_barra_exporta">Exportando para o Excel…</string>
+    <string name="dica_barra_recupera">Recuperando as contas…</string>
+    <string name="dica_barra_exclui">Excluindo as contas…</string>
+    <string name="dica_atencao">Deseja excluir as %1$s contas selecionadas?</string>
     <string name="aguarde_importacao">Aguarde enquanto o arquivo é lido e os dados são inseridos…</string>
     <string name="importar_pdf">Importação de PDF</string>
     <string name="aguarde_importacao_pdf">Aguarde enquanto o PDF é processado e os dados são extraídos…</string>
-    <string name="dica_erro_importacao_pdf_falhou">Falha ao importar dados do PDF. Verifique se o arquivo é um extrato suportado.</string>
+    <string name="dica_importacao_pdf_vazia">Importação concluída. O arquivo PDF não continha dados de transação compatíveis.</string>
+    <string name="dica_erro_importacao_pdf_falhou">Falha ao importar dados do PDF. Verifique se o arquivo é um extrato compatível.</string>
     <string name="titulo_criar_repeticoes">Criação de Repetições</string>
     <string name="msg_criando_repeticoes">Criando %1$d novas contas para a conta %2$s. Aguarde…</string>
     <string name="dica_repeticoes_sucesso">%1$d repetições criadas com sucesso!</string>
     <string name="dica_repeticoes_parcial">%1$d de %2$d repetições foram criadas com sucesso, as demais foram ignoradas.</string>
-    <string name="dica_repeticoes_falha">Falha ao criar as repetições. Tente novamente.</string>
+    <string name="dica_repeticoes_falha">Falha ao criar repetições. Tente novamente.</string>
     <string name="exportar_excel">Exportando Dados para Excel</string>
     <string name="aguarde_exportacao">Processando dados e criando o arquivo Excel. Aguarde…</string>
     <string name="confirmar_exclusao_multipla_titulo">Confirmar Exclusão</string>
     <string name="nao">Não</string>
     <string name="sim">Sim</string>
-    <string name="titulo_salvando_contas">Salvando Contas</string>
-    <string name="mensagem_salvando_contas">Processando as informações da conta …</string>
+    <string name="titulo_salvando_contas">Salvando a conta</string>
+    <string name="mensagem_salvando_contas">Processando informações da conta…</string>
     <string name="erro_salvar_conta">Erro ao salvar a conta. Tente novamente.</string>
     <string name="titulo_atualizando_contas">Atualizando Contas</string>
-    <string name="mensagem_atualizando_contas">Aguarde, atualizando suas contas …</string>
-    <string name="erro_atualizar_conta">Erro ao atualizar a conta.</string>
-
-    <!-- *************************************************************** -->
-    <!--                   SELEÇÃO DE ARQUIVOS/PASTAS (SAF)              -->
-    <!-- *************************************************************** -->
+    <string name="mensagem_atualizando_contas">Aguarde, atualizando suas contas…</string>
+    <string name="erro_atualizar_conta">Erro ao atualizar a conta. Tente novamente.</string>
 
     <string name="title_select_directory">Escolha um diretório</string>
     <string name="title_select_file">Escolha um arquivo (%s)</string>
     <string name="salvar_em">Salvar em</string>
-    <string name="msg_select_matching_file">Por favor, selecione um arquivo \"%s\".</string>
+    <string name="msg_select_matching_file">Por favor, selecione um arquivo "%s".</string>
 
-
-    <!-- *************************************************************** -->
-    <!--                        MENU DE CONFIGURAÇÕES                    -->
-    <!-- *************************************************************** -->
-
-    <!-- Categoria: Ajuste Geral -->
     <string name="pref_categoria_geral_key" translatable="false">geral</string>
     <string name="pref_titulo_geral">Ajuste Geral</string>
-    <string name="pref_titulo_ordem">Escolha a ordem das contas</string>
-    <string name="pref_descricao_ordem">Escolha a ordem na qual as contas serão listadas</string>
+    <string name="pref_titulo_ordem">Escolher ordem das contas</string>
+    <string name="pref_descricao_ordem">Escolher a ordem em que as contas serão listadas</string>
     <string name="pref_dialogo_ordem">Ordem das contas na lista</string>
     <string name="pref_key_ordem" translatable="false">ordem</string>
     <string name="pref_titulo_pagamento">Pagamento automático</string>
     <string name="pref_descricao_autopagamento">Considerar contas pagas na data de vencimento</string>
-    <string name="pref_descricao_editapagamento">Usuário deve informar o pagamento da conta</string>
+    <string name="pref_descricao_editapagamento">O usuário deve informar o pagamento da conta</string>
     <string name="pref_key_pagamento" translatable="false">pagamento</string>
-
-    <string name="pref_titulo_auto_import_fixas">Importação automática de fixas</string>
-    <string name="pref_descricao_auto_import_fixas_on">Importar contas fixas do mês anterior automaticamente</string>
-    <string name="pref_descricao_auto_import_fixas_off">Usuário deve importar contas fixas manualmente</string>
-    <string name="pref_key_auto_import_fixas" translatable="false">auto_import_fixas</string>
-
-    <string name="pref_titulo_resumo">Mostrar resumo mensal</string>
-    <string name="pref_descricao_resumo_mensal">Mostra o resumo mensal de contas</string>
-    <string name="pref_descricao_resumo_diario">Mostra o resumo diário de contas</string>
+    <string name="pref_titulo_resumo">Exibir resumo mensal</string>
+    <string name="pref_descricao_resumo_mensal">Exibe o resumo mensal das contas</string>
+    <string name="pref_descricao_resumo_diario">Exibe o resumo diário das contas</string>
     <string name="pref_key_resumo" translatable="false">resumo</string>
     <string name="pref_titulo_categoria">Categorias de despesas</string>
-    <string name="pref_descricao_categoria">Mostrar categorias no resumo de contas</string>
-    <string name="pref_descricao_sem_categoria">Mostrar tipos de despesas no resumo</string>
+    <string name="pref_descricao_categoria">Exibir categorias no resumo das contas</string>
+    <string name="pref_descricao_sem_categoria">Exibir tipos de despesas no resumo</string>
     <string name="pref_key_categoria" translatable="false">categoria</string>
     <string name="pref_titulo_saldo">Somar saldo anterior</string>
     <string name="pref_descricao_saldo_somado">Soma o saldo do mês anterior</string>
-    <string name="pref_descricao_saldo_real">Mostra saldo mês atual</string>
+    <string name="pref_descricao_saldo_real">Exibe o saldo do mês atual</string>
     <string name="pref_key_saldo" translatable="false">saldo</string>
 
     <string name="pref_titulo_aplicacao_acumulada">Acumular aplicações</string>
     <string name="pref_descricao_aplicacao_acumulada_on">Soma o total investido até o período atual</string>
-    <string name="pref_descricao_aplicacao_acumulada_off">Mostra apenas investimentos do período</string>
+    <string name="pref_descricao_aplicacao_acumulada_off">Exibe apenas os investimentos do período</string>
     <string name="pref_key_aplicacao_acumulada" translatable="false">aplicacao_acumulada</string>
 
-    <!-- Categoria: Segurança e Acesso -->
-    <string name="pref_categoria_seguranca_key">seguranca_key</string>
+    <string name="pref_categoria_seguranca_key" translatable="false">seguranca_key</string>
     <string name="dica_resposta_secreta_ajustes_summary">Toque para definir sua resposta secreta de recuperação</string>
     <string name="pref_categoria_acesso_key" translatable="false">login</string>
     <string name="pref_titulo_categoria_acesso">Acesso por senha</string>
@@ -345,63 +316,64 @@
     <string name="pref_descricao_acesso_livre">Entrar no aplicativo sem senha</string>
     <string name="pref_key_acesso" translatable="false">acesso</string>
 
-    <!-- Categoria: Exportação e Importação de Dados -->
     <string name="pref_titulo_categoria_exportar">Exportação e Importação de Dados</string>
     <string name="pref_categoria_exportar_key" translatable="false">exportar</string>
-    <string name="pref_titulo_exportar">Exportar para Excel</string>
-    <string name="pref_descricao_exportar">Salva o resumo mensal do ano corrente em uma planilha de formato Excel</string>
+    <string name="pref_titulo_exportar">Exportar para o Excel</string>
+    <string name="pref_descricao_exportar">Salva o resumo mensal do ano atual em uma planilha formato Excel</string>
     <string name="pref_key_exportar" translatable="false">excel</string>
     <string name="pref_titulo_importar">Importar Dados (Excel)</string>
     <string name="pref_descricao_importar">Importa dados de contas de um arquivo Excel (.xls) para o banco de dados.</string>
-    <string name="pref_key_importar">pref_key_importar</string>
+    <string name="pref_key_importar" translatable="false">pref_key_importar</string>
     <string name="pref_titulo_importar_pdf">Importar Extrato (PDF)</string>
-    <string name="pref_descricao_importar_pdf">Extrai contas de extratos bancários em formato PDF.</string>
-    <string name="pref_key_importar_pdf">pref_key_importar_pdf</string>
+    <string name="pref_descricao_importar_pdf">Extrai contas de extratos bancários no formato PDF.</string>
+    <string name="pref_key_importar_pdf" translatable="false">pref_key_importar_pdf</string>
     <string name="pref_titulo_importar_banco_antigo">Importar Backup Antigo (.db)</string>
-    <string name="pref_descricao_importar_banco_antigo">Recupera dados de um arquivo .db de backup de versões anteriores</string>
+    <string name="pref_descricao_importar_banco_antigo">Recupera dados de um arquivo de backup .db de versões anteriores</string>
     <string name="pref_key_importar_banco_antigo" translatable="false">pref_key_importar_banco_antigo</string>
 
-    <!-- Categoria: Backup e Restauração -->
     <string name="pref_categoria_bkup_restaura_key" translatable="false">bkuprest</string>
     <string name="pref_titulo_bkup_restaura">Backup e Restauração</string>
+    <string name="pref_key_auto_import_fixas" translatable="false">auto_import_fixas</string>
+    <string name="pref_titulo_auto_import_fixas">Importação automática de despesas fixas</string>
+    <string name="pref_descricao_auto_import_fixas_on">Importar contas fixas do mês anterior automaticamente</string>
+    <string name="pref_descricao_auto_import_fixas_off">O usuário deve importar as contas fixas manualmente</string>
+
     <string name="pref_titulo_auto_bkup">Backup Automático</string>
-    <string name="pref_descricao_auto_bkup_on">Fazer backup das contas sempre que fechar aplicativo</string>
-    <string name="pref_descricao_auto_bkup_off">Fazer backup das contas quando usuário solicitar</string>
+    <string name="pref_descricao_auto_bkup_on">Fazer o backup das contas sempre que fechar o aplicativo</string>
+    <string name="pref_descricao_auto_bkup_off">Fazer o backup das contas quando o usuário solicitar</string>
     <string name="pref_key_auto_bkup" translatable="false">autobackup</string>
-    <string name="pref_titulo_bkup">Fazer backup das contas</string> <!-- Legado, mas mantido para a chave -->
-    <string name="pref_key_bkup" translatable="false">backup</string> <!-- Legado, mas mantido para a chave -->
-    <string name="pref_titulo_restaura">Restaurar contas salvas</string> <!-- Legado, mas mantido para a chave -->
-    <string name="pref_descricao_restaura">Recupera uma cópia das contas salvas</string> <!-- Legado, mas mantido para a chave -->
-    <string name="pref_key_restaura" translatable="false">restaura</string> <!-- Legado, mas mantido para a chave -->
+    <string name="pref_titulo_bkup">Fazer o backup das contas</string>
+    <string name="pref_key_bkup" translatable="false">backup</string>
+    <string name="pref_titulo_restaura">Restaurar contas salvas</string>
+    <string name="pref_descricao_restaura">Recupera uma cópia das contas salvas</string>
+    <string name="pref_key_restaura" translatable="false">restaura</string>
     <string name="pref_key_bkup_select_folder" translatable="false">select_backup_folder</string>
     <string name="pref_titulo_bkup_select_folder">1. Escolher Pasta de Backup/Restauração</string>
     <string name="pref_descricao_bkup_select_folder">Toque para selecionar o diretório onde os backups serão salvos ou restaurados.</string>
     <string name="pref_descricao_bkup_local_chosen">Local de Backup/Restauração Definido</string>
     <string name="pref_key_bkup_execute" translatable="false">execute_backup</string>
-    <string name="pref_titulo_bkup_execute">2. Fazer Backup Agora</string>
+    <string name="pref_titulo_bkup_execute">2. Executar Backup Agora</string>
     <string name="pref_descricao_bkup_execute">Copia o banco de dados e as configurações para o local escolhido.</string>
     <string name="pref_key_restaura_execute" translatable="false">execute_restore</string>
     <string name="pref_titulo_restaura_execute">3. Restaurar Backup Agora</string>
-    <string name="pref_descricao_restaura_execute">Restaura o banco de dados e as configurações do local escolhido. Reinicie o app após restaurar.</string>
-    <string name="pref_descricao_bkup">Backup/Restauração concluído.</string>
-    <string name="backup_location_set">Local de backup configurado para %1$s</string>
-    <string name="error_backup_location_not_set">Local de backup não configurado. Por favor, selecione uma pasta primeiro.</string>
-    <string name="error_restore_location_not_set">Local de restauração não configurado. Por favor, selecione uma pasta primeiro.</string>
+    <string name="pref_descricao_restaura_execute">Restaura o banco de dados e as configurações a partir do local escolhido. Reinicie o aplicativo após restaurar.</string>
+    <string name="pref_descricao_bkup">Backup/Restauração finalizada.</string>
+    <string name="backup_location_set">Local do backup configurado para %1$s</string>
+    <string name="error_backup_location_not_set">Local do backup não configurado. Por favor, selecione uma pasta primeiro.</string>
+    <string name="error_restore_location_not_set">Local da restauração não configurado. Por favor, selecione uma pasta primeiro.</string>
     <string name="erro_backup_nao_encontrado_ou_ilegivel">Backup não encontrado ou ilegível no local selecionado.</string>
     <string name="erro_backup_perm_write">Erro: Sem permissão de escrita para o diretório de backup.</string>
     <string name="erro_restore_perm_read">Erro: Sem permissão de leitura para o diretório de restauração.</string>
-    <string name="erro_restore_db_not_found">Erro: Arquivo do Banco de Dados de backup não encontrado ou não pode ser lido.</string>
+    <string name="erro_restore_db_not_found">Erro: Arquivo de Banco de Dados do backup não encontrado ou não pode ser lido.</string>
     <string name="erro_backup_bd_saf">Erro: Falha ao criar ou encontrar arquivo de backup do BD.</string>
-    <string name="erro_backup_prefs_geral">Erro: Backup das preferências do usuário falhou!</string>
-    <string name="erro_restore_prefs_geral">Erro: Restauração das preferências do usuário falhou!</string>
+    <string name="erro_backup_prefs_geral">Erro: Falha no backup das preferências do usuário!</string>
+    <string name="erro_restore_prefs_geral">Erro: Falha na restauração das preferências do usuário!</string>
 
-    <!-- Categoria: Apagar Todas as Contas -->
     <string name="pref_categoria_apagatudo_key" translatable="false">apagatudomesmo</string>
-    <string name="pref_titulo_apagatudo">Apagar todas as contas</string>
-    <string name="pref_descricao_apagatudo">Apaga todas as contas criadas no aplicativo</string>
+    <string name="pref_titulo_apagatudo">Excluir todas as contas</string>
+    <string name="pref_descricao_apagatudo">Exclui todas as contas criadas no aplicativo</string>
     <string name="pref_key_apagatudo" translatable="false">apagatudo</string>
 
-    <!-- Categoria: Sobre o Aplicativo -->
     <string name="pref_titulo_categoria_info">Sobre o Aplicativo</string>
     <string name="pref_categoria_info_key" translatable="false">info</string>
     <string name="pref_titulo_autor">Desenvolvedor</string>
@@ -410,64 +382,29 @@
     <string name="pref_titulo_versao">Versão do Aplicativo</string>
     <string name="pref_descricao_versao">Versão: %1$s</string>
     <string name="pref_key_versao" translatable="false">versao</string>
-    <string name="consultoria_ia">Consultoria IA</string>
+    <string name="consultoria_ia">Consultoria em IA</string>
 
-    <string name="pref_titulo_notificacao">Importar de Notificações</string>
-    <string name="pref_descricao_notificacao">Permite criar contas automaticamente a partir de notificações de outros apps (ex: bancos)</string>
+    <string name="pref_titulo_notificacao">Importar das Notificações</string>
+    <string name="pref_descricao_notificacao">Permite a criação automática de contas a partir das notificações de outros aplicativos (ex: bancos)</string>
     <string name="pref_key_notificacao" translatable="false">notificacao_ativa</string>
-    <string name="msg_permissao_notificacao">Para usar este recurso, você precisa conceder permissão de acesso às notificações para o app Minhas Contas nas configurações do sistema.</string>
+    <string name="msg_permissao_notificacao">Para usar este recurso, você deve conceder permissão de acesso às notificações para o aplicativo Minhas Contas nas configurações do sistema.</string>
     <string name="ir_para_configuracoes">Configurações</string>
     <string name="notificacao_nome_padrao">Compra via Notificação</string>
 
-    <!-- *************************************************************** -->
-    <!--                      ALERTAS E NOTIFICAÇÕES                     -->
-    <!-- *************************************************************** -->
-    <string name="pref_categoria_alertas_key">alertas_notificacoes</string>
-    <string name="pref_titulo_alertas">Alertas e Notificações Internas</string>
-    <string name="pref_alert_vencimento_key">alert_vencimento</string>
-    <string name="pref_alert_vencimento_titulo">Vencimento de contas futuras</string>
-    <string name="pref_alert_vencimento_desc">Alertar sobre contas que vencem nos próximos dias</string>
-    <string name="pref_alert_limite_categoria_key">alert_limite_categoria</string>
-    <string name="pref_alert_limite_categoria_titulo">Limites de categorias</string>
-    <string name="pref_alert_limite_categoria_desc">Avisar quando ultrapassar o limite de gastos por categoria</string>
-    <string name="pref_alert_objetivo_plano_key">alert_objetivo_plano</string>
-    <string name="pref_alert_objetivo_plano_titulo">Objetivos de planejamentos</string>
-    <string name="pref_alert_objetivo_plano_desc">Notificar ao atingir objetivos financeiros planejados</string>
-    <string name="pref_alert_receita_referencia_key">alert_receita_referencia</string>
-    <string name="pref_alert_receita_referencia_titulo">Receita vs Limites</string>
-    <string name="pref_alert_receita_referencia_desc">Alertar se a receita média for superior aos limites definidos</string>
-    <string name="pref_alert_despesa_receita_key">alert_despesa_receita</string>
-    <string name="pref_alert_despesa_receita_titulo">Despesas vs Receitas</string>
-    <string name="pref_alert_despesa_receita_desc">Avisar quando despesas superarem as receitas do mês</string>
-    <string name="pref_alert_falta_aplicacao_key">alert_falta_aplicacao</string>
-    <string name="pref_alert_falta_aplicacao_titulo">Falta de aplicações</string>
-    <string name="pref_alert_falta_aplicacao_desc">Notificar ausência de investimentos no mês</string>
-    <string name="titulo_notificacoes">Notificações</string>
-    <string name="marcar_todas_lidas">Marcar todas como lidas</string>
-    <string name="nenhuma_notificacao">Nenhuma notificação nova</string>
-    <string name="notificacao_lida">Notificação lida</string>
-
-    <string name="alert_vencimento_msg">Conta %1$s de %2$s vence hoje!</string>
-    <string name="alert_limite_categoria_msg">Você ultrapassou %1$s no valor limite da Categoria %2$s!</string>
-    <string name="alert_objetivo_atingido_msg">Parabéns, o plano financeiro %1$s foi alcançado! Você conseguiu %2$s</string>
-    <string name="alert_receita_acima_ref_msg">Seu valor médio de receitas está %1$s superior ao valor de referência. Avalie refazer suas metas e atualizar os valores das categorias.</string>
-    <string name="alert_deficit_mensal_msg">Suas despesas no mês de %1$s estão maiores que as receitas em %2$s. Avalie replanejar seus gastos ou usar sua reserva de emergência.</string>
-    <string name="alert_falta_investimento_msg">No mês de %1$s você não registrou nenhuma aplicação. Faça um planejamento de investir parte das suas receitas (%2$s) para realizar um sonho.</string>
-
-    <!-- Personalização de Categorias -->
+    <!-- Recursos e Personalização -->
     <string name="pref_titulo_categoria_recursos">Recursos e Personalização</string>
     <string name="pref_titulo_personalizar_categorias">Personalizar categorias</string>
-    <string name="pref_descricao_personalizar_categorias">Altere os nomes dos tipos e categorias</string>
+    <string name="pref_descricao_personalizar_categorias">Alterar os nomes das classes e categorias</string>
     <string name="pref_key_personalizar_categorias" translatable="false">personalizar_categorias</string>
     <string name="titulo_personalizar_categorias">Personalizar Categorias</string>
 
     <!-- Planejamento Financeiro -->
-    <string name="pref_titulo_planejamento_financeiro">Metas Financeiras</string>
-    <string name="pref_descricao_planejamento_financeiro">Estabeleça metas de gastos por categoria</string>
+    <string name="pref_titulo_planejamento_financeiro">Planejamento financeiro</string>
+    <string name="pref_descricao_planejamento_financeiro">Definir metas de gastos por categoria</string>
     <string name="pref_key_planejamento_financeiro" translatable="false">planejamento_financeiro</string>
-    <string name="titulo_planejamento_financeiro">Metas Financeiras</string>
-    <string name="receita_referencia">Receita de Referência</string>
-    <string name="ajuda_planejamento">O somatório dos valores deve ser igual à receita de referência.</string>
+    <string name="titulo_planejamento_financeiro">Planejamento financeiro</string>
+    <string name="receita_referencia">Receita de referência</string>
+    <string name="ajuda_planejamento">A soma dos valores deve ser igual à receita de referência.</string>
     <string name="erro_soma_planejamento">A soma das categorias deve ser igual à receita de referência.</string>
     <string name="valor_referencia">Sugerido: %1$s (%2$d%%)</string>
     <string name="valor_definido">Definido: %1$s (%2$.1f%%)</string>
@@ -475,46 +412,17 @@
     <string name="valor">Valor</string>
     <string name="valor_atual">Valor Atual</string>
     <string name="total_planejado">Total Planejado:</string>
-    <string name="travar">Travar</string>
+    <string name="travar">Fixar</string>
     <string name="investimentos_dividas">Investimentos/Dívidas</string>
 
-    <string name="reverter_padrao">Retornar ao Padrão</string>
-    <string name="confirmar_reverter_titulo">Retornar para o Padrão</string>
-    <string name="confirmar_reverter_msg">Deseja retornar todos os nomes de classes e categorias para os valores originais?</string>
+    <string name="reverter_padrao">Restaurar padrões</string>
+    <string name="confirmar_reverter_titulo">Restaurar padrões</string>
+    <string name="confirmar_reverter_msg">Deseja restaurar todos os nomes de classes e categorias para os valores originais?</string>
     <string name="ajustes_salvos">Alterações salvas com sucesso!</string>
-    <string name="revertido_sucesso">Nomes retornados para o padrão!</string>
+    <string name="revertido_sucesso">Nomes restaurados para os padrões!</string>
 
-    <!-- Sincronização em Nuvem (Google) -->
-    <string name="pref_categoria_nuvem_key">nuvem_key</string>
-    <string name="pref_titulo_nuvem">Sincronização em Nuvem</string>
-    <string name="pref_titulo_google_login">Conectar com Google</string>
-    <string name="pref_descricao_google_login">Sincronize seus dados entre dispositivos com a sua conta Google</string>
-    <string name="pref_key_google_login">google_login</string>
-    <string name="default_web_client_id" translatable="false">172144765308-9b8rnovfp7dvv45ptsrq7h7ctu022cnq.apps.googleusercontent.com</string>
-    <string name="google_sign_in_success">Conectado com sucesso!</string>
-    <string name="google_sign_in_error">Erro ao conectar com Google.</string>
-    <string name="google_sign_in_error_no_account">Nenhuma conta Google encontrada no dispositivo.</string>
-    <string name="pref_titulo_google_logout">Desconectar conta Google</string>
-    <string name="pref_descricao_google_logout">Sua conta atual: %s</string>
-
-    <string name="msg_cloud_downloading">Baixando dados da nuvem&#8230;</string>
-    <string name="msg_cloud_sync_success">Sincronização concluída: %1$d novas contas.</string>
-    <string name="msg_cloud_download_error">Erro ao baixar dados da nuvem.</string>
-    <string name="msg_syncing_cloud">Sincronizando dados com a nuvem&#8230;</string>
-    <string name="msg_uploading_data">Enviando dados&#8230;</string>
+    <!-- Nome do arquivo Excel Exportado -->
     <string name="export_filename_prefix">MinhasContas_Exportacao_</string>
-
-    <!-- Upload/Sincronização Manual -->
-    <string name="pref_titulo_google_upload">Enviar dados locais para a Nuvem</string>
-    <string name="pref_descricao_google_upload">Faz o upload de todas as suas contas atuais para o Google</string>
-    <string name="google_upload_confirm_title">Sincronizar com a Nuvem?</string>
-    <string name="google_upload_confirm_msg">Isso enviará todas as contas salvas neste celular para sua conta Google. Deseja continuar?</string>
-    <string name="google_upload_success">Upload concluído com sucesso!</string>
-
-    <string name="pref_titulo_cloud_download">Baixar dados da Nuvem</string>
-    <string name="pref_descricao_cloud_download">Recupera seus dados do Google se você trocou de aparelho</string>
-
-    <string name="sugerido_r_0_00_0">Sugerido: -- (0%)</string>
 
     <!-- IA Assistant -->
     <string name="ai_no_data">Nenhum dado encontrado para análise.</string>
@@ -523,17 +431,17 @@
     <string name="ai_summary_header">DADOS DO MÊS ATUAL:</string>
     <string name="ai_summary_income">Receitas: %1$s</string>
     <string name="ai_summary_expenses">Despesas: %1$s</string>
-    <string name="ai_summary_prev_balance">Saldo Acumulado de Meses Anteriores: %1$s</string>
-    <string name="ai_summary_total_investments">Total em Investimentos (Acumulado Histórico): %1$s</string>
-    <string name="ai_summary_monthly_investments">Investimentos no Mês: %1$s</string>
-    <string name="ai_summary_expenses_breakdown">DISCRIMINAÇÃO DE DESPESAS:</string>
-    <string name="ai_prompt_template">Atue como um consultor financeiro pessoal de alto nível. Analise os seguintes dados:\n\n%1$s\n\nREQUISITOS DA ANÁLISE:\n1. Regra 50/30/20: Calcule a porcentagem atual em Necessidades (Categorias 0, 1, 3, 4, 5), Desejos (Categorias 2, 6, 7) e Investimentos (Tipo 2). Utilize os dados de CLASSE para identificar o nível de comprometimento de renda (Fixas vs Variáveis).\n2. Diagnóstico: Identifique se há desequilíbrio. Destaque se gastos em Cartão de Crédito ou Prestações estão elevados em relação à receita.\n3. Projeção: Com base nos gastos mensais, qual a saúde financeira a longo prazo?\n4. Ações: Dê 3 recomendações práticas.\n\nFORMATO DE RESPOSTA (ESTRITAMENTE HTML):\n- Retorne EXCLUSIVAMENTE em formato HTML (sem tags &lt;html&gt; ou &lt;body&gt;, apenas o conteúdo).\n- NÃO use blocos de código markdown.\n- Use &lt;h3&gt; para títulos com emojis.\n- Use &lt;br&gt; para quebras de linha e &lt;b&gt; para negrito.\n- Para listas, use o caractere (•).\n- Para alertas críticos, use &lt;font color=\"#d32f2f\"&gt;&lt;b&gt;ALERTA:&lt;/b&gt; [texto]&lt;/font&gt;.\n- Responda em Português do Brasil.</string>
-    <string name="gemini_loading">O Gemini está analisando suas finanças&#8230;</string>
+    <string name="ai_summary_prev_balance">Saldo acumulado dos meses anteriores: %1$s</string>
+    <string name="ai_summary_total_investments">Total em investimentos (acumulado histórico): %1$s</string>
+    <string name="ai_summary_monthly_investments">Investimentos do mês: %1$s</string>
+    <string name="ai_summary_expenses_breakdown">DETALHAMENTO DAS DESPESAS:</string>
+    <string name="ai_prompt_template">Atue como um consultor financeiro pessoal de alto nível. Analise os seguintes dados:\n\n%1$s\n\nREQUISITOS DA ANÁLISE:\n1. Regra 50/30/20: Calcule a porcentagem atual para Necessidades (Categorias 0, 1, 3, 4, 5), Desejos (Categorias 2, 6, 7) e Investimentos (Tipo 2).\n2. Diagnóstico: Identifique se há desequilíbrio. Se houver saldo anterior ou investimento acumulado, considere-os como reserva de emergência ou patrimônio.\n3. Projeção: Com base nos gastos mensais, qual é a saúde financeira a longo prazo?\n4. Ações: Dê 3 recomendações práticas.\n\nFORMATO DA RESPOSTA (ESTRITAMENTE HTML):\n- Retorne EXCLUSIVAMENTE em formato HTML (sem tags &lt;html&gt; ou &lt;body&gt;, apenas o conteúdo).\n- NÃO use blocos de código markdown.\n- Use &lt;h3&gt; para títulos com emojis.\n- Use &lt;br&gt; para quebras de linha e &lt;b&gt; para negrito.\n- Para listas, use o caractere (•).\n- Para alertas críticos, use &lt;font color=\"#d32f2f\"&gt;&lt;b&gt;ALERTA:&lt;/b&gt; [texto]&lt;/font&gt;.\n- Responda em Português.</string>
+    <string name="gemini_loading">O Gemini está a analisar as suas finanças&#8230;</string>
     <string name="gemini_title">Consultoria IA (Gemini)</string>
     <string name="gemini_entendi">Entendi</string>
-    <string name="ai_error_fallback_msg">No momento muitas pessoas estão usando a IA no Aplicativo Minhas Contas. Gerei um texto para você inserir diretamente no Gemini ou em outra IA de sua preferência para fazer a análise. Clique no botão abaixo de copiar e cole o prompt na IA ou envie direto para o Gemini clicando em enviar.</string>
+    <string name="ai_error_fallback_msg">Neste momento, muitas pessoas estão a usar a IA pelo aplicativo Minhas Contas. Geramos um texto para você inserir diretamente no Gemini ou em outra IA de sua preferência para análise. Clique no botão copiar abaixo e cole o prompt na IA ou envie direto para o Gemini clicando em enviar.</string>
     <string name="ai_copy_prompt">Copiar Prompt</string>
-    <string name="ai_send_gemini">Enviar para Gemini</string>
+    <string name="ai_send_gemini">Enviar para o Gemini</string>
     <string name="ai_prompt_copied">Prompt copiado para a área de transferência!</string>
 
     <!-- Bottom Navigation -->
@@ -544,7 +452,7 @@
 
     <!-- Coach Financeiro / Planejamento Estratégico -->
     <string name="coach_title_dashboard">Planejamento Financeiro</string>
-    <string name="coach_title_simulator">Simulador Financeiro</string>
+    <string name="coach_title_simulator">Coach Financeiro - Simulador</string>
     <string name="coach_title_edit">Editar Planejamento</string>
     <string name="coach_back">Voltar</string>
     <string name="coach_new_goal">Nova Meta</string>
@@ -552,14 +460,14 @@
     <string name="coach_percent_used">%1$d%% Usado</string>
     <string name="coach_total">Total</string>
     <string name="coach_free">Livre</string>
-    <string name="coach_no_goals_msg">Você ainda não definiu metas para sair das dívidas, realizar um sonho, ou criar uma reserva de emergência. Faça isso com 20% do seu orçamento disponível.</string>
+    <string name="coach_no_goals_msg">Você ainda não definiu metas para quitar dívidas, realizar um sonho ou criar uma reserva de emergência. Faça isso com 20% do seu orçamento disponível.</string>
     <string name="coach_start_now">Começar Agora</string>
-    <string name="coach_your_plans">Seus Planos Financeiros</string>
+    <string name="coach_your_plans">Sua Cascatas Financeira</string>
     <string name="coach_debt_amortization">Amortização de Dívida</string>
     <string name="coach_emergency_reserve">Reserva de Emergência</string>
     <string name="coach_wealth_accumulation">Acumulação de Patrimônio</string>
     <string name="coach_percent_completed">%1$d%% concluído</string>
-    <string name="coach_completed">Concluída</string>
+    <string name="coach_completed">Concluído</string>
     <string name="coach_monthly_budget_20">Seu Orçamento Mensal (Os 20%)</string>
     <string name="coach_total_available">Total Disponível</string>
     <string name="coach_still_free">Ainda Livre</string>
@@ -568,15 +476,15 @@
     <string name="coach_reserve">Reserva</string>
     <string name="coach_investment">Investimento</string>
     <string name="coach_goal_name">Nome do Objetivo</string>
-    <string name="coach_reserve_suggestion">Sugestão de Reserva baseada em seus gastos:</string>
+    <string name="coach_reserve_suggestion">Sugestão de reserva baseada nos seus gastos:</string>
     <string name="coach_3_months">3 meses</string>
     <string name="coach_6_months">6 meses</string>
     <string name="coach_12_months">12 meses</string>
     <string name="coach_total_debt">Total da Dívida</string>
-    <string name="coach_target_value">Valor Alvo</string>
+    <string name="coach_target_value">Valor Objetivo</string>
     <string name="coach_monthly_contribution">Aporte Mensal</string>
     <string name="coach_above_free_limit">Acima do limite livre!</string>
-    <string name="coach_debt_interest">Taxa Juros Dívida</string>
+    <string name="coach_debt_interest">Taxa de Juros da Dívida</string>
     <string name="coach_monthly_yield">Rendimento Est. Mensal</string>
     <string name="coach_percent_month">%% ao mês</string>
     <string name="coach_impact_future">Impacto no seu Futuro</string>
@@ -590,19 +498,55 @@
     <string name="coach_example_car">Trocar de Carro</string>
     <string name="coach_example_house">Comprar Casa</string>
     <string name="coach_example_retirement">Aposentadoria</string>
-    <string name="coach_reserve_suggestion_value">Baseado em seus gastos reais de %1$s/mês.</string>
+    <string name="coach_reserve_suggestion_value">Baseado nos seus gastos reais de %1$s/mês.</string>
     <string name="confirmar_exclusao_meta">Deseja realmente excluir este planejamento e as contas futuras vinculadas a ele?</string>
     <string name="classe">Classe</string>
     <string name="categoria_label">Categoria</string>
     <string name="desconhecido">Desconhecido</string>
 
-    <!-- Diagnóstico AI -->
+    <!-- Diagnóstico Coach -->
     <string name="coach_diag_title">Diagnóstico com IA</string>
-    <string name="coach_diag_loading">Analisando seus registros reais&#8230;</string>
-    <string name="coach_diag_debt_found">Identificamos %1$s em prestações. Planejar quitação?</string>
-    <string name="coach_diag_no_investments">Nenhuma aplicação encontrada. Vamos começar sua reserva?</string>
+    <string name="coach_diag_loading">Analisando seus lançamentos reais&#8230;</string>
+    <string name="coach_diag_debt_found">Identificamos %1$s em prestações. Planear quitação?</string>
+    <string name="coach_diag_no_investments">Nenhum investimento encontrado. Que tal começar sua reserva?</string>
     <string name="coach_diag_btn_ai">Consultoria Completa com IA</string>
-    <string name="ai_prompt_diagnostico">Atue como um Mentor Financeiro. Analise estes dados REAIS extraídos do banco de dados do usuário:\n\n%1$s\n\nOBJETIVO: Fornecer um diagnóstico preciso e motivador.\n\nCONTEÚDO DA RESPOSTA:\n1. Diagnóstico de Dívidas e Classes: Analise as categorias e se as despesas são fixas, variáveis ou cartão. Comente especificamente sobre as prestações de %2$s encontradas.\n2. Diagnóstico de Reservas: Comente sobre o patrimônio de %3$s e a falta ou presença de novos investimentos.\n3. Estratégia de Curto Prazo: Como otimizar os 20%% do orçamento (%4$s).\n4. Projeção Futura: Mostre como estaria a vida financeira em 1 ano seguindo as dicas.\n\nFORMATO: HTML simplificado, amigável, focado em dados REAIS. Use &lt;h3&gt; para títulos.</string>
+    <string name="ai_prompt_diagnostico">Atue como um Mentor Financeiro. Analise estes dados REAIS extraídos do banco de dados do usuário:\n\n%1$s\n\nOBJETIVO: Fornecer um diagnóstico preciso e motivador.\n\nCONTEÚDO DA RESPOSTA:\n1. Diagnóstico de Dívidas: Comente sobre as prestações de %2$s encontradas.\n2. Diagnóstico de Reservas: Comente sobre o patrimônio de %3$s e a falta ou presença de novos investimentos.\n3. Estratégia a Curto Prazo: Como otimizar os 20%% do orçamento (%4$s).\n4. Projeção Futura: Mostre como estaria a vida financeira em 1 ano seguindo os conselhos.\n\nFORMATO: HTML simplificado, amigável, focado em dados REAIS. Use &lt;h3&gt; para títulos.</string>
+
+    <!-- ALERTAS E NOTIFICAÇÕES -->
+    <string name="pref_categoria_alertas_key" translatable="false">alertas_notificacoes</string>
+    <string name="pref_titulo_alertas">Alertas e Notificações Internas</string>
+    <string name="pref_alert_vencimento_key" translatable="false">alert_vencimento</string>
+    <string name="pref_alert_vencimento_titulo">Vencimento de contas futuras</string>
+    <string name="pref_alert_vencimento_desc">Alertar sobre contas vencendo nos próximos dias</string>
+    <string name="pref_alert_limite_categoria_key" translatable="false">alert_limite_categoria</string>
+    <string name="pref_alert_limite_categoria_titulo">Limites de categorias</string>
+    <string name="pref_alert_limite_categoria_desc">Avisar quando o limite de gastos por categoria for ultrapassado</string>
+    <string name="pref_alert_objetivo_plano_key" translatable="false">alert_objetivo_plano</string>
+    <string name="pref_alert_objetivo_plano_titulo">Objetivos de planejamento</string>
+    <string name="pref_alert_objetivo_plano_desc">Notificar ao atingir os objetivos financeiros planejados</string>
+    <string name="pref_alert_receita_referencia_key" translatable="false">alert_receita_referencia</string>
+    <string name="pref_alert_receita_referencia_titulo">Receita vs Limites</string>
+    <string name="pref_alert_receita_referencia_desc">Alertar se a receita média for superior aos limites definidos</string>
+    <string name="pref_alert_despesa_receita_key" translatable="false">alert_despesa_receita</string>
+    <string name="pref_alert_despesa_receita_titulo">Despesas vs Receitas</string>
+    <string name="pref_alert_despesa_receita_desc">Avisar quando as despesas superarem as receitas do mês</string>
+    <string name="pref_alert_falta_aplicacao_key" translatable="false">alert_falta_aplicacao</string>
+    <string name="pref_alert_falta_aplicacao_titulo">Falta de aplicações</string>
+    <string name="pref_alert_falta_aplicacao_desc">Notificar ausência de investimentos no mês</string>
+    <string name="pref_alert_fim_serie_key" translatable="false">alert_fim_serie</string>
+    <string name="pref_alert_fim_serie_titulo">Fim de série de contas</string>
+    <string name="pref_alert_fim_serie_desc">Notificar quando uma série de contas chegar ao fim</string>
+    <string name="titulo_notificacoes">Notificações</string>
+    <string name="marcar_todas_lidas">Marcar todas como lidas</string>
+    <string name="nenhuma_notificacao">Nenhuma nova notificação</string>
+    <string name="notificacao_lida">Notificação lida</string>
+
+    <string name="alert_vencimento_msg">A conta %1$s de %2$s vence hoje!</string>
+    <string name="alert_limite_categoria_msg">Você ultrapassou em %1$s o limite da categoria %2$s!</string>
+    <string name="alert_objetivo_atingido_msg">Parabéns, o plano financeiro %1$s foi atingido! Você conseguiu %2$s</string>
+    <string name="alert_receita_acima_ref_msg">Sua receita média está %1$s acima do valor de referência. Avalie refazer suas metas e atualizar os valores das categorias.</string>
+    <string name="alert_deficit_mensal_msg">Suas despesas para o mês de %1$s estão %2$s superiores às suas receitas. Avalie replanejar seus gastos ou utilizar sua reserva de emergência.</string>
+    <string name="alert_falta_investimento_msg">No mês de %1$s você não registrou nenhum investimento. Planeje investir parte de suas receitas (%2$s) para realizar um sonho.</string>
 
     <!-- Gráficos Adicionais -->
     <string name="grafico_saude_financeira_titulo">Saúde Financeira (Ideal vs Real)</string>
@@ -614,10 +558,73 @@
     <string name="grafico_unidade_milhar">k</string>
     <string name="repetir_ate_fim_ano">Repetir até Dezembro</string>
     <string name="msg_fim_serie_titulo">Fim de Série!</string>
-    <string name="msg_fim_serie_corpo">A série %1$s terminou neste mês. Deseja renová-la para os próximos meses?</string>
+    <string name="msg_fim_serie_corpo">A série %1$s terminou este mês. Deseja renová-la para os próximos meses?</string>
     <string name="confirmar_renovar_msg">Deseja renovar esta série de contas para os próximos meses?</string>
     <string name="ate_data_feedback">Até %1$s</string>
     <string name="mais_vezes_ate">(mais %1$d vezes até %2$s)</string>
-    <string name="erro_abrir_gemini">Erro ao abrir Gemini</string>
+    <string name="erro_abrir_gemini">Erro ao abrir o Gemini</string>
     <string name="ai_prompt_clipboard">Prompt da IA</string>
+
+    <!-- Edição em Massa -->
+    <string name="valores_diversos">Múltiplos valores</string>
+    <string name="confirmacao_edicao_massa_titulo">Confirmar Edição em Massa</string>
+    <string name="confirmacao_edicao_massa_mensagem">Você está prestes a alterar %1$d campos em %2$d contas. Esta ação não poderá ser desfeita automaticamente de forma individual. Deseja continuar?</string>
+    <string name="campos_alterados">Campos que serão alterados:</string>
+
+    <!-- Pré-visualização de Importação de PDF -->
+    <string name="import_preview_title">Pré-visualização da Importação</string>
+    <string name="import_summary_card_title">Resumo do Extrato</string>
+    <string name="import_type_label">Tipo:</string>
+    <string name="import_period_label">Período:</string>
+    <string name="import_records_found">%d registros identificados</string>
+    <string name="import_review_alert">%d itens precisam de revisão</string>
+    <string name="import_review_btn">Revisar Itens</string>
+    <string name="import_confirm_btn">Importar Tudo</string>
+    <string name="import_ignore_btn">Ignorar e Cancelar</string>
+    <string name="import_parcelas_label">Identificar Parcelas</string>
+    <string name="import_parcelas_desc">Gerar as próximas parcelas para compras no cartão?</string>
+    <string name="import_review_screen_title">Revisar Itens Problemáticos</string>
+    <string name="import_edit_placeholder">Editar nome&#8230;</string>
+    <string name="import_reason_short">Nome muito curto</string>
+    <string name="import_reason_generic">Descrição genérica</string>
+    <string name="import_reason_numbers">Muitos números</string>
+
+    <string name="dica_erro_importacao_excel_falhou">Falha ao ler o arquivo Excel. Verifique se ele contém as colunas "Nome", "Valor" e "Data".\n\nDica: Você pode usar valores negativos para despesas, abas separadas (Receitas/Despesas) ou uma coluna "Tipo".</string>
+    <string name="import_analyzing">Analisando registros e verificando duplicados…</string>
+    <string name="import_duplicate_warning">Atenção: %d registros parecem já existir no banco de dados. Deseja continuar?</string>
+    <string name="import_ready">Processamento concluído. %d registros prontos para revisão.</string>
+    <string name="import_no_records">Nenhum registro válido encontrado. Verifique se os cabeçalhos das colunas estão na primeira linha e se os dados estão preenchidos.</string>
+    <string name="import_step_reading">1. Lendo arquivo…</string>
+    <string name="import_step_analyzing">2. Verificando duplicados…</string>
+    <string name="import_step_ready">3. Pronto para revisão!</string>
+    <string name="limpar_banco_antes">Limpar o banco de dados antes de importar?</string>
+    <string name="erro_desconhecido">Erro desconhecido</string>
+    <string name="import_original_text">Orig: %s</string>
+    <string name="import_reason_suspicious">Descrição imprecisa ou não categorizada</string>
+    <string name="import_reason_truncated">Descrição truncada/imprecisa</string>
+    <string name="import_reason_no_category">Não categorizado automaticamente</string>
+    <string name="import_type_spreadsheet">Planilha</string>
+    <string name="import_type_fatura">Fatura de Cartão</string>
+    <string name="import_type_extrato">Extrato Bancário</string>
+
+    <string name="label_mes">Mês</string>
+    <string name="label_ano">Ano</string>
+    <string name="currency_prefix">R$ </string>
+    <string name="share_footer">Gerado por Minhas Contas</string>
+    <string name="share_list_detailed">Lista detalhada de contas</string>
+
+    <string name="simular_aporte_interativo">Simular Aporte Mensal Interativo</string>
+    <string name="curva_amortizacao">Curva de Amortização</string>
+    <string name="curva_crescimento_patrimonial">Curva de Crescimento Patrimonial</string>
+    <string name="juros_pagos">Juros Pagos</string>
+    <string name="rendimento_estimado">Rendimento Estimado</string>
+    <string name="minha_meta_padrao">Minha Meta</string>
+
+    <string name="diagnostico_financeiro_titulo">Diagnóstico Financeiro</string>
+    <string name="essenciais_altos">Gastos essenciais altos: %1$s (%2$s da renda). Considere renegociar despesas fixas.</string>
+    <string name="investimento_baixo">Investimento baixo: %1$s (%2$s da renda). Tente priorizar o aporte de %3$s para seu futuro.</string>
+    <string name="estilo_vida_alto">Gastos supérfulos elevados: %1$s (%2$s da renda). É aqui que está o seu maior potencial de economia.</string>
+    <string name="equilibrado_exemplar">Saúde financeira exemplar! Você mantém gastos essenciais em %1$s e investe %2$s</string>
+    <string name="excelente_poupanca">Excelente taxa de poupança! Você guardou %1$s, muito acima da recomendação.</string>
+    <string name="equilibrado">Seu orçamento está equilibrado, mantendo %1$s em gastos essenciais e %2$s em desejos.</string>
 </resources>
