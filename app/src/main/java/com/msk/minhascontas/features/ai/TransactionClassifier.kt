@@ -132,7 +132,7 @@ class TransactionClassifier(private val context: Context) {
     private val geminiModel by lazy {
         GenerativeModel(
             modelName = "gemini-3.5-flash",
-            apiKey = "chave secreta"
+            apiKey = BuildConfig.GEMINI_API_KEY
         )
     }
 
